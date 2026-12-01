@@ -291,8 +291,19 @@
   content="{{ og_description | escape }}"
 >
 
+{%- liquid
+  assign sos_search_title = og_title
+  if request.page_type == 'product'
+    case product.handle
+      when 'gear-5-luffy-anikingdom-jimei-palace'
+        assign sos_search_title = 'Gear 5 Luffy Resin Statue | Anikingdom × Jimei Palace'
+      when 'trafalgar-law-monkey-d-studio'
+        assign sos_search_title = 'Trafalgar Law 1/6 Resin Statue | Monkey D Studio'
+    endcase
+  endif
+-%}
 <title>
-  {{ og_title }}
+  {{ sos_search_title }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- unless sos_own_title or og_title contains sos_brand %} &ndash; {{ sos_brand }}{% endunless -%}
