@@ -1,0 +1,21 @@
+{%- capture related -%}
+  {%- for episode in blog.articles -%}
+    {%- if episode.id != article.id -%}
+      {%- if episode.template_suffix == 'collectors-journey' or episode.template_suffix contains 'collectors-journey-' -%}
+        {%- render 'sos-journey-card', episode: episode, level: 3, loading: 'lazy' -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if related != blank -%}
+  {{ 'sos-journey.css' | asset_url | stylesheet_tag }}
+  <section class="sos-journey sos-journey--related" aria-labelledby="JourneyRelated-{{ section.id }}">
+    <h2 id="JourneyRelated-{{ section.id }}">Keep reading</h2>
+    {{ related }}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{"name":"Keep reading","settings":[]}
+{% endschema %}

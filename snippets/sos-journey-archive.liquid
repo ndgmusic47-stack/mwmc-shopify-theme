@@ -1,0 +1,23 @@
+{{ 'sos-journey.css' | asset_url | stylesheet_tag }}
+<section class="sos-journey">
+  <header class="sos-journey__masthead">
+    <h1>The Collector’s Journey</h1>
+    <p>Follow Ava, Malik and Ren as they discover what makes a resin statue worth collecting.</p>
+  </header>
+  {% paginate blog.articles by 7 %}
+    <div class="sos-journey__grid">
+      {% for episode in blog.articles %}
+        {% if forloop.first %}
+          {% render 'sos-journey-card', episode: episode, level: 2, loading: 'eager' %}
+        {% else %}
+          {% render 'sos-journey-card', episode: episode, level: 2, loading: 'lazy' %}
+        {% endif %}
+      {% else %}
+        <p>No episodes are available yet.</p>
+      {% endfor %}
+    </div>
+    {% if paginate.pages > 1 %}
+      <nav class="sos-journey__pagination" aria-label="Episode archive pages">{{ paginate | default_pagination }}</nav>
+    {% endif %}
+  {% endpaginate %}
+</section>

@@ -52,7 +52,7 @@
               assign b = block.settings
               assign n = forloop.index
               assign has_overlay = false
-              for i in (1..3)
+              for i in (1..4)
                 assign tkey = 'bubble' | append: i | append: '_text'
                 assign pkey = 'bubble' | append: i | append: '_pos'
                 assign txt = b[tkey]
@@ -103,7 +103,7 @@
                     and re-homed below it on narrow screens by CSS alone, so
                     the markup order stays the reading order either way.
                   {%- endcomment -%}
-                  {%- for i in (1..3) -%}
+                  {%- for i in (1..4) -%}
                     {%- liquid
                       assign tkey = 'bubble' | append: i | append: '_text'
                       assign skey = 'bubble' | append: i | append: '_speaker'
@@ -125,7 +125,7 @@
 
                 {%- comment -%} The strip beneath: "below" bubbles, plus every bubble on mobile. {%- endcomment -%}
                 <figcaption class="sos-comic__below">
-                  {%- for i in (1..3) -%}
+                  {%- for i in (1..4) -%}
                     {%- liquid
                       assign tkey = 'bubble' | append: i | append: '_text'
                       assign skey = 'bubble' | append: i | append: '_speaker'
@@ -444,6 +444,19 @@
             { "value": "below", "label": "Below the artwork" }
           ] },
         { "type": "checkbox", "id": "bubble3_tail", "label": "Show tail", "default": false },
+
+        { "type": "header", "content": "Bubble 4" },
+        { "type": "text", "id": "bubble4_speaker", "label": "Speaker" },
+        { "type": "textarea", "id": "bubble4_text", "label": "Dialogue" },
+        { "type": "select", "id": "bubble4_pos", "label": "Placement", "default": "below",
+          "options": [
+            { "value": "top-left", "label": "Over artwork — top left" },
+            { "value": "top-right", "label": "Over artwork — top right" },
+            { "value": "bottom-left", "label": "Over artwork — bottom left" },
+            { "value": "bottom-right", "label": "Over artwork — bottom right" },
+            { "value": "below", "label": "Below the artwork" }
+          ] },
+        { "type": "checkbox", "id": "bubble4_tail", "label": "Show tail", "default": false },
 
         { "type": "header", "content": "Narration" },
         { "type": "textarea", "id": "narration", "label": "Caption", "info": "Optional line beneath the scene." }

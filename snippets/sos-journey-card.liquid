@@ -1,0 +1,47 @@
+{%- liquid
+  assign cover = episode.image
+  assign label = ''
+  assign title = episode.title
+  assign hook = episode.excerpt_or_content | strip_html | strip | truncatewords: 24
+  assign cover_asset = ''
+  if episode.handle == 'news/the-statue-that-looked-perfect' or episode.url == '/blogs/news/the-statue-that-looked-perfect'
+    assign label = 'Episode 001'
+    assign title = 'The Statue That Looked Perfect'
+    assign hook = 'What should you check before buying a pre-owned resin statue?'
+    assign cover_asset = 'collectors-journey-ep001-share.jpg'
+    assign cover_width = 1200
+    assign cover_height = 630
+  elsif episode.template_suffix == 'collectors-journey-ep002'
+    assign label = 'Episode 002'
+    assign title = 'Gear 5 Luffy: Thunder and Lightning'
+    assign hook = 'What happens when the storm around Gear 5 Luffy comes to life?'
+    assign cover_asset = 'collectors-journey-ep002-v2-scene-1.png'
+    assign cover_width = 1122
+    assign cover_height = 1402
+  else
+    for tag in episode.tags
+      assign prefix = tag | slice: 0, 8 | downcase
+      if prefix == 'episode '
+        assign label = tag
+        break
+      endif
+    endfor
+  endif
+-%}
+<article class="sos-journey-card">
+  {%- if cover != blank or cover_asset != blank -%}
+    <a class="sos-journey-card__art" href="{{ episode.url | escape }}" aria-label="{{ title | escape }}">
+      {%- if cover != blank -%}
+        {{ cover | image_url: width: 1440 | image_tag: widths: '400, 640, 960, 1440', sizes: '(max-width: 760px) 100vw, 60vw', alt: '', loading: loading }}
+      {%- else -%}
+        <img src="{{ cover_asset | asset_url }}" width="{{ cover_width }}" height="{{ cover_height }}" alt="" loading="{{ loading | default: 'lazy' }}" decoding="async">
+      {%- endif -%}
+    </a>
+  {%- endif -%}
+  <div class="sos-journey-card__copy">
+    {%- if label != blank -%}<p class="sos-journey-card__label">{{ label | escape }}</p>{%- endif -%}
+    <h{{ level }}>{{ title | escape }}</h{{ level }}>
+    {%- if hook != blank -%}<p class="sos-journey-card__hook">{{ hook | escape }}</p>{%- endif -%}
+    <a class="sos-journey-card__read" href="{{ episode.url | escape }}">Read {{ label | default: 'the episode' | escape }} <span aria-hidden="true">→</span></a>
+  </div>
+</article>

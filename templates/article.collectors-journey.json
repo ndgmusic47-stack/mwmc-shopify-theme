@@ -281,11 +281,13 @@
         "button_label": "See the collection",
         "button_link": "/collections/one-piece-statues"
       }
-    }
+    },
+    "keep_reading": {"type": "sos-journey-related", "settings": {}}
   },
   "order": [
     "comic",
     "checklist",
-    "close"
+    "close",
+    "keep_reading"
   ]
 }

@@ -125,6 +125,22 @@
     assign sos_share_asset = 'collectors-journey-ep001-share.jpg'
   endif
 
+  if request.page_type == 'blog' and blog.handle == 'news'
+    assign og_title = 'The Collector’s Journey'
+    assign sos_own_title = true
+    assign sos_d = 'Follow Ava, Malik and Ren as they discover what makes a resin statue worth collecting.'
+    assign sos_own_description = true
+    assign sos_share_asset = 'collectors-journey-ep001-share.jpg'
+  endif
+
+  if request.page_type == 'article' and template.suffix == 'collectors-journey-ep002'
+    assign og_title = 'Gear 5 Luffy Resin Statue by Anikingdom × Jimei Palace'
+    assign sos_own_title = true
+    assign sos_d = 'See how the clouds and lightning light up on the Anikingdom × Jimei Palace Gear 5 Luffy resin statue, and hear how the thunder effect works.'
+    assign sos_own_description = true
+    assign sos_share_asset = 'collectors-journey-ep002-v2-scene-1.png'
+  endif
+
   if request.page_type == 'collection' and collection.handle == 'one-piece-statues'
     comment
       Approved copy. The title carries the brand, so the shop-name suffix

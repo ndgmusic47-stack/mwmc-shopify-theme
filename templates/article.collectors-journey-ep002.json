@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "comic": {
+      "type": "sos-webcomic",
+      "blocks": {
+        "scene1": {
+          "type": "scene",
+          "settings": {
+            "image_asset": "collectors-journey-ep002-v2-scene-1.png",
+            "alt": "Ava shows Malik and Ren the full Gear 5 Luffy statue on the front of her phone.",
+            "scene_label": "The discovery",
+            "narration": "",
+            "bubble1_speaker": "Ava",
+            "bubble1_text": "Found it. Gear 5 Luffy, storm and all.",
+            "bubble1_pos": "top-left",
+            "bubble1_tail": false,
+            "bubble2_speaker": "Ren",
+            "bubble2_text": "Anikingdom × Jimei Palace. The clouds light up.",
+            "bubble2_pos": "below",
+            "bubble2_tail": false,
+            "bubble3_speaker": "Malik",
+            "bubble3_text": "Photos lie. Prove it.",
+            "bubble3_pos": "below",
+            "bubble3_tail": false
+          }
+        },
+        "scene2": {
+          "type": "scene",
+          "settings": {
+            "image_asset": "collectors-journey-ep002-v2-scene-2.png",
+            "alt": "The collectors inspect the blue lightning and clouds on the phone’s display.",
+            "scene_label": "The side view",
+            "narration": "",
+            "bubble1_speaker": "Malik",
+            "bubble1_text": "That's just the backdrop.",
+            "bubble1_pos": "top-left",
+            "bubble1_tail": false,
+            "bubble2_speaker": "Ren",
+            "bubble2_text": "Look closer. The bolts are on the statue.",
+            "bubble2_pos": "below",
+            "bubble2_tail": false,
+            "bubble3_speaker": "Ava",
+            "bubble3_text": "There's a thunder clip. Brace.",
+            "bubble3_pos": "below",
+            "bubble3_tail": false
+          }
+        },
+        "scene3": {
+          "type": "scene",
+          "settings": {
+            "image_asset": "collectors-journey-ep002-v2-scene-3.png",
+            "alt": "Malik ducks under the table as the relics glow and the Sultan appears with Dragon in his palm.",
+            "scene_label": "The thunder",
+            "narration": "",
+            "bubble1_speaker": "Malik",
+            "bubble1_text": "It's a phone speaker. Relax.",
+            "bubble1_pos": "below",
+            "bubble1_tail": false,
+            "bubble2_speaker": "",
+            "bubble2_text": "KRRR-BOOM.",
+            "bubble2_pos": "below",
+            "bubble2_tail": false,
+            "bubble3_speaker": "Sultan",
+            "bubble3_text": "Who brought weather into my gallery?",
+            "bubble3_pos": "below",
+            "bubble3_tail": false,
+            "bubble4_speaker": "Dragon",
+            "bubble4_text": "Again! Again!",
+            "bubble4_pos": "below",
+            "bubble4_tail": false
+          }
+        },
+        "scene4": {
+          "type": "scene",
+          "settings": {
+            "image_asset": "collectors-journey-ep002-v2-scene-4.png",
+            "alt": "The collectors and Dragon look at the Gear 5 Luffy stock photo on the phone.",
+            "scene_label": "The second look",
+            "narration": "",
+            "bubble1_speaker": "Sultan",
+            "bubble1_text": "That one is ours. One in stock.",
+            "bubble1_pos": "below",
+            "bubble1_tail": false,
+            "bubble2_speaker": "Ava",
+            "bubble2_text": "Zoom on his grin. Lightning in both hands, still laughing.",
+            "bubble2_pos": "below",
+            "bubble2_tail": false,
+            "bubble3_speaker": "Malik",
+            "bubble3_text": "Fine. The thunder's real.",
+            "bubble3_pos": "below",
+            "bubble3_tail": false,
+            "bubble4_speaker": "Dragon",
+            "bubble4_text": "It's a phone speaker. Relax.",
+            "bubble4_pos": "below",
+            "bubble4_tail": false
+          }
+        }
+      },
+      "block_order": [
+        "scene1",
+        "scene2",
+        "scene3",
+        "scene4"
+      ],
+      "settings": {
+        "eyebrow": "Collector’s Journey · Episode 002",
+        "heading": "How does the Anikingdom × Jimei Palace Gear 5 Luffy statue bring the storm to life?",
+        "intro": "<p>The <strong>Anikingdom × Jimei Palace Gear 5 Luffy</strong> is a One Piece resin statue. The clouds and lightning light up, and the statue has a thunder sound effect. Here's what caught the collectors' eye.</p>",
+        "outro": "<p>Comic artwork based on Anikingdom × Jimei Palace studio photography. The <a href=\"/products/gear-5-luffy-anikingdom-jimei-palace\">product gallery</a> shows our pre-owned statue.</p>",
+        "share_asset": "collectors-journey-ep002-v2-scene-1.png"
+      }
+    },
+    "details": {
+      "type": "sos-prose",
+      "settings": {
+        "tint": true,
+        "heading": "The details at a glance",
+        "body": "<ul><li><strong>Release:</strong> Anikingdom × Jimei Palace (One Piece).</li><li><strong>Effects:</strong> Light-up clouds and lightning, plus a thunder sound effect.</li><li><strong>Materials:</strong> Resin, clear resin, PU and clear PU. About 48 cm tall, according to <a href=\"https://store.jimeipalace.com/products/-officially-licensed-one-piece-anikingdom-x-jimei-palace-the-world-s-first-gear-5-luffy-collectible-statue\">Jimei Palace</a>.</li></ul>"
+      }
+    },
+    "close": {
+      "type": "sos-prose",
+      "settings": {
+        "heading": "See our Gear 5 Luffy in UK stock",
+        "body": "<p>The gallery shows the actual pre-owned statue for sale. It comes with its original box.</p>",
+        "button_label": "View the Gear 5 Luffy statue",
+        "button_link": "/products/gear-5-luffy-anikingdom-jimei-palace"
+      }
+    },
+    "keep_reading": {"type": "sos-journey-related", "settings": {}}
+  },
+  "order": [
+    "comic",
+    "details",
+    "close",
+    "keep_reading"
+  ]
+}
