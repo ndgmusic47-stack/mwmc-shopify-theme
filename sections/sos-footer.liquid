@@ -104,7 +104,7 @@
       {%- endunless -%}
 
       <div class="sos-footer__base">
-        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}{% if s.legal_note != blank %}. {{ s.legal_note }}{% endif %}</p>
+        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}<br>Sultan of Statues is a <a href="https://www.prosaria.co.uk" rel="noopener" target="_blank">Prosaria</a> business. Prosaria owns and acquires businesses in the UK hobby and collectables industry.{% if s.legal_note != blank %}<br>{{ s.legal_note }}{% endif %}</p>
 
         {%- if shop.policies.size > 0 or s.show_policies -%}
           <ul class="sos-footer__policies">

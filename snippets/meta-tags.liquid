@@ -349,6 +349,24 @@
   >
 {% endif %}
 
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Sultan of Statues",
+    "url": "https://www.sultanofstatues.com",
+    "description": "UK dealer in pre-owned collectible resin and polystone statues.",
+    {% if settings.logo %}
+      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Prosaria",
+      "url": "https://www.prosaria.co.uk"
+    }
+  }
+</script>
+
 {%- comment -%}
   Homepage only: WebSite structured data, which is one of the signals
   Google reads for the site name shown beside a result. Emitted on the

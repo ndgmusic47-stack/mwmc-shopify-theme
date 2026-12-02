@@ -17,6 +17,13 @@
         "button_link": "/collections/one-piece-statues"
       }
     },
+    "ownership": {
+      "type": "sos-prose",
+      "settings": {
+        "heading": "Who owns Sultan of Statues",
+        "body": "<p>Sultan of Statues is owned and operated by <a href=\"https://www.prosaria.co.uk\">Prosaria</a>, a UK company that buys and builds businesses in the hobby and collectables industry. The same people who run Prosaria run this shop: we buy the stock, photograph it, price it and deliver it ourselves.</p>"
+      }
+    },
     "invite": {
       "type": "sos-prose",
       "settings": {
@@ -32,6 +39,7 @@
   "order": [
     "banner",
     "story",
+    "ownership",
     "invite"
   ]
 }
