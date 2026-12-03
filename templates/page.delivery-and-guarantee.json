@@ -25,9 +25,18 @@
           "type": "item",
           "settings": {
             "title": "Personal delivery, priced before you buy",
-            "text": "<p>We deliver statues ourselves rather than handing them to a parcel carrier. One of us drives the piece to you, carries it in, and waits while you look it over.</p><p><strong>Estimated personal delivery: 3–5 business days.</strong> We'll contact you to agree a date and time window.</p><p>Your price is shown on the statue's page before you add it to your basket, worked out from the return road distance to your address. It doesn't change with the value of the piece.</p>",
+            "text": "<p>For eligible UK postcodes, we deliver statues ourselves rather than handing them to a parcel carrier. One of us drives the piece to you, carries it in, and waits while you look it over.</p><p><strong>Estimated personal delivery: 3–5 business days.</strong> We'll contact you to agree a date and time window.</p><p>Your price is shown on the statue's page before you add it to your basket, worked out from the return road distance to your address. It doesn't change with the value of the piece.</p><p>Choose a statue from our <a href=\"/collections/one-piece-statues\">One Piece collection</a> to check your postcode. After adding a piece, continue from <a href=\"/cart\">your basket</a> to checkout.</p>",
             "status": "",
             "anchor": "delivery"
+          }
+        },
+        "international": {
+          "type": "item",
+          "settings": {
+            "title": "Buying from outside the UK",
+            "text": "<p>Our published delivery service covers eligible UK postcodes. International shipping is unavailable through checkout. If you are outside the UK, <a href=\"/pages/contact\">contact us before ordering</a> with the statue, destination country and postcode. We can check whether a suitable delivery service and a manual quote are possible.</p><p>If overseas shipping can be arranged, confirm who handles customs clearance and pays import taxes, duties and handling fees before paying. Shipping options depend on destination, packed size and carrier acceptance. Free London collection by arrangement is available for buyers who can collect in person.</p>",
+            "status": "",
+            "anchor": "international"
           }
         },
         "b3": {
@@ -52,6 +61,7 @@
       "block_order": [
         "b1",
         "b2",
+        "international",
         "b3",
         "b4"
       ],

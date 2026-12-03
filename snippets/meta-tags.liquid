@@ -55,40 +55,25 @@
   assign sos_own_description = false
   assign sos_share_asset = ''
   if request.page_type == 'product' and product != blank
-    assign sos_t = product.title
-    if product.type contains '1/6'
-      assign sos_t = sos_t | append: ' 1/6'
-    endif
-    assign sos_t = sos_t | append: ' Resin Statue'
-    if product.vendor != blank
-      assign sos_t = sos_t | append: ' – ' | append: product.vendor
-    endif
-    if product.tags contains 'One Piece'
-      assign sos_t = sos_t | append: ' | One Piece UK'
-    else
-      assign sos_t = sos_t | append: ' | UK'
-    endif
-    assign og_title = sos_t
-    assign sos_own_title = true
-
-    comment
-      Factual product description: studio, scale, franchise, condition,
-      location. No adjectives — Google matches on the attributes a collector
-      types, and the superlatives a shop reaches for match nothing.
-    endcomment
-    capture sos_d
-      echo 'Pre-owned '
-      if product.vendor != blank
-        echo product.vendor
-        echo ' '
-      endif
-      echo product.title
-      if product.type contains '1/6'
-        echo ' 1/6'
-      endif
-      echo ' resin statue. UK stock, original box, photographs of the exact piece, condition as described and personal UK delivery or free London collection.'
+    capture sos_statue_name
+      render 'sos-statue-name', handle: product.handle
     endcapture
-    assign sos_own_description = true
+    assign sos_statue_name = sos_statue_name | strip
+    if sos_statue_name != blank
+      assign og_title = sos_statue_name | append: ' | Sultan of Statues'
+      assign sos_own_title = true
+      capture sos_d
+        echo 'Pre-owned One Piece collectible: '
+        echo sos_statue_name
+        echo '. '
+        if product.available
+          echo 'In UK stock. Check delivery by postcode or arrange London collection.'
+        else
+          echo 'This piece has sold. See the collection for other statues.'
+        endif
+      endcapture
+      assign sos_own_description = true
+    endif
   endif
 
   comment
@@ -142,29 +127,9 @@
   endif
 
   if request.page_type == 'collection' and collection.handle == 'one-piece-statues'
-    comment
-      Approved copy. The title carries the brand, so the shop-name suffix
-      below is suppressed to avoid printing it twice. 58 characters.
-    endcomment
-    assign og_title = 'One Piece Resin Statues UK | Pre-Owned | Sultan of Statues'
+    assign og_title = 'One Piece Resin Statues | Sultan of Statues'
     assign sos_own_title = true
-
-    comment
-      The inherited description described the delivery service, which is
-      what the page does AFTER the sale, not what it contains. A category
-      snippet has to answer "is what I searched for in here".
-
-      Fixed text, not generated. An earlier version interpolated
-      collection.all_vendors, which ran to 240 characters and listed both
-      "Jimei Palace" and "Anikingdom x Jimei Palace" as separate studios.
-
-      Approved copy at 159 characters, tightened to 154 by dropping the
-      word "Shop" — Google truncates around 155 on desktop and shorter on
-      mobile, and the resale hook at the end is the part worth keeping.
-    endcomment
-    capture sos_d
-      echo 'Your statue deserves more than a shipping label. Pre-owned One Piece resin statues with personal delivery, optional setup, box storage and resale support.'
-    endcapture
+    assign sos_d = 'Pre-owned anime resin statues from One Piece, including pieces by Jimei Palace, Monkey D Studio and LX Studio. See photos and condition for each piece.'
     assign sos_own_description = true
   endif
 
@@ -307,19 +272,8 @@
   content="{{ og_description | escape }}"
 >
 
-{%- liquid
-  assign sos_search_title = og_title
-  if request.page_type == 'product'
-    case product.handle
-      when 'gear-5-luffy-anikingdom-jimei-palace'
-        assign sos_search_title = 'Gear 5 Luffy Resin Statue | Anikingdom × Jimei Palace'
-      when 'trafalgar-law-monkey-d-studio'
-        assign sos_search_title = 'Trafalgar Law 1/6 Resin Statue | Monkey D Studio'
-    endcase
-  endif
--%}
 <title>
-  {{ sos_search_title }}
+  {{ og_title }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- unless sos_own_title or og_title contains sos_brand %} &ndash; {{ sos_brand }}{% endunless -%}

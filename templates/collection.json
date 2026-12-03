@@ -14,7 +14,7 @@
       "settings": {
         "eyebrow": "The Collection",
         "heading": "One Piece Statues",
-        "body": "Browse pre-owned One Piece resin statues in UK stock.",
+        "body": "Explore pre-owned One Piece resin statues, including pieces by Jimei Palace, Monkey D Studio and LX Studio. Each listing shows photographs of the actual statue, its condition and ways to buy from the UK.",
         "use_collection": true
       }
     },
@@ -196,7 +196,7 @@
         "tint": false,
         "eyebrow": "After you buy",
         "heading": "We deliver it, set it up, and store the box",
-        "body": "<p>We drive the piece to you and carry it in, rather than handing it to a pallet network. <strong>Estimated personal delivery: 3&ndash;5 business days.</strong> We'll contact you to agree a date and time window. Put your postcode into any listing and the price appears before you commit. In London, collection is free and usually ready within 24 hours, by arrangement.</p><p>Two optional extras: we'll unbox and assemble the piece where you want it standing for &pound;49, and we can store the original box. The first month is free, then &pound;19.99 a month by invoice once agreed. Nothing is charged at checkout.</p><p>If a piece arrives damaged, is missing a listed part, or is not as described, we collect it at our cost and refund you in full. And whenever you want to move a piece on, the buy-back quote is free and puts you under no obligation.</p>",
+        "body": "<p>For eligible UK addresses, we drive the piece to you and carry it in, rather than handing it to a pallet network. <strong>Estimated personal delivery: 3&ndash;5 business days.</strong> We'll contact you to agree a date and time window. Put your postcode into any listing and the price appears before you commit. In London, collection is free and usually ready within 24 hours, by arrangement.</p><p>Two optional extras: we'll unbox and assemble the piece where you want it standing for &pound;49, and we can store the original box. The first month is free, then &pound;19.99 a month by invoice once agreed. Nothing is charged at checkout.</p><p>If a piece arrives damaged, is missing a listed part, or is not as described, we collect it at our cost and refund you in full. And whenever you want to move a piece on, the buy-back quote is free and puts you under no obligation.</p>",
         "button_label": "Delivery, guarantee and buy-back",
         "button_link": "/pages/delivery-and-guarantee",
         "collapsible": true

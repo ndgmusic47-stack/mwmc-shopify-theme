@@ -26,7 +26,11 @@
   if product.featured_media == blank and fallback_image != blank
     assign fb = fallback_image | asset_url
   endif
-  assign card_alt = product.featured_media.alt | default: product.title
+  capture statue_name
+    render 'sos-statue-name', handle: product.handle
+  endcapture
+  assign statue_name = statue_name | strip
+  assign card_alt = product.featured_media.alt | default: statue_name | default: product.title
   assign condition = product.metafields.sos.condition | default: 'Pre-owned, boxed'
 -%}
 
@@ -42,7 +46,7 @@
            loading: 'lazy',
            alt: card_alt }}
     {%- elsif fb != blank -%}
-      <img class="sos-card__img" src="{{ fb }}" alt="{{ product.title | escape }}" width="1200" height="1500" loading="lazy">
+      <img class="sos-card__img" src="{{ fb }}" alt="{{ card_alt | escape }}" width="1200" height="1500" loading="lazy">
     {%- endif -%}
     <span class="sos-card__veil" aria-hidden="true"></span>
     {%- if sold_out -%}

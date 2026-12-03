@@ -13,6 +13,11 @@
   assign s = section.settings
   assign p = product
   assign v = p.selected_or_first_available_variant
+  capture statue_name
+    render 'sos-statue-name', handle: p.handle
+  endcapture
+  assign statue_name = statue_name | strip
+  assign display_name = statue_name | default: p.title
   assign sold_out = false
   unless p.available
     assign sold_out = true
@@ -65,7 +70,7 @@
               <p class="sos-eyebrow">{{ p.vendor }}</p>
             {%- endif -%}
 
-            <h1 class="sos-display sos-product__title">{{ p.title }}</h1>
+            <h1 class="sos-display sos-product__title">{{ display_name | escape }}</h1>
 
             {%- comment -%}
               A one-line spec strip under the name. Every value comes from
@@ -140,22 +145,12 @@
                     assign loading = 'eager'
                   endif
 
-                  comment
-                    Alt text set on the media in Shopify always wins. The
-                    fallback names the piece, its maker and which shot it is,
-                    so nine photographs no longer share one alt.
-                  endcomment
                   assign shot_alt = media.alt
                   if shot_alt == blank
-                    assign shot_alt = p.title
-                    if p.vendor != blank
-                      assign shot_alt = shot_alt | append: ' resin statue by ' | append: p.vendor
-                    endif
-                    if forloop.first
-                      assign shot_alt = shot_alt | append: ', full view'
-                    else
-                      assign shot_alt = shot_alt | append: ', detail ' | append: forloop.index0
-                    endif
+                    assign shot_alt = display_name
+                    unless forloop.first
+                      assign shot_alt = shot_alt | append: ', photograph ' | append: forloop.index
+                    endunless
                   endif
                 -%}
                 <figure class="sos-product__shot{% if forloop.first %} is-active{% endif %}"
@@ -349,6 +344,9 @@
               </p>
               <p class="sos-spec__p">
                 <a href="/pages/delivery-and-guarantee">How delivery, collection and the guarantee work</a>
+                {% if statue_name != blank %}
+                  For addresses outside the UK, <a href="/pages/delivery-and-guarantee#international">ask about delivery before ordering</a>.
+                {% endif %}
               </p>
             </details>
 
@@ -382,29 +380,28 @@
 {%- if p.handle != 'in-home-assembly' -%}
   {%- liquid
     assign ld_availability = 'https://schema.org/InStock'
-    unless p.available
+    unless v.available
       assign ld_availability = 'https://schema.org/OutOfStock'
     endunless
+    assign fallback_product_url = request.origin | append: p.url
+    assign ld_url = canonical_url | default: fallback_product_url
+    assign ld_image = v.featured_image | default: p.featured_image
     assign ld_desc = p.description | replace: '</', ' </' | strip_html | strip_newlines | replace: '  ', ' ' | strip | truncate: 480
   -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org/",
       "@type": "Product",
-      "name": {{ p.title | json }},
-      "url": {{ request.origin | append: p.url | json }},
+      "name": {{ display_name | json }},
+      "url": {{ ld_url | json }},
       {% if ld_desc != blank %}"description": {{ ld_desc | json }},{% endif %}
-      {% if p.featured_media %}"image": [
-        {%- for media in p.media limit: 6 -%}
-          {{ media | image_url: width: 1600 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      ],{% endif %}
+      {% if ld_image %}"image": {{ ld_image | image_url: width: 1600 | prepend: 'https:' | json }},{% endif %}
       {% if p.vendor != blank %}"brand": { "@type": "Brand", "name": {{ p.vendor | json }} },{% endif %}
       {% if v.sku != blank %}"sku": {{ v.sku | json }},{% endif %}
       "itemCondition": "https://schema.org/UsedCondition",
       "offers": {
         "@type": "Offer",
-        "url": {{ request.origin | append: p.url | json }},
+        "url": {{ ld_url | json }},
         "priceCurrency": {{ cart.currency.iso_code | json }},
         "price": {{ v.price | divided_by: 100.0 | json }},
         "availability": {{ ld_availability | json }},
