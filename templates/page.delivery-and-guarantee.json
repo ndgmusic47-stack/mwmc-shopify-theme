@@ -24,7 +24,7 @@
         "b2": {
           "type": "item",
           "settings": {
-            "title": "Shipping and international enquiries",
+            "title": "International buyers welcome",
             "text": "<p>Shipping options and charges depend on the piece and destination. Check the options at checkout. For international shipping, <a href=\"/pages/contact?about=delivery\">contact us before ordering</a> with the statue, destination country and city so we can confirm availability and send a quote.</p><p>Ask us to confirm any customs charges and who pays them before you order.</p>",
             "status": "",
             "anchor": "delivery"
