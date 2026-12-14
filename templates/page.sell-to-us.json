@@ -1,12 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
       "type": "sos-page-hero",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Sell to us",
         "heading": "Sell your statues",
-        "body": "Email photos and details of the statues you’d like to sell. We’ll let you know if we can make an offer.",
-        "button_label": "Email your photos",
+        "body": "We buy outright — no commission, and we never sell on your behalf.",
+        "button_label": "Email us your photographs",
         "button_link": "mailto:sultan@sultanofstatues.com?subject=Statue%20for%20sale"
       }
     },
@@ -16,29 +25,29 @@
         "s1": {
           "type": "step",
           "settings": {
-            "title": "Identify the statue",
-            "text": "Include the character, studio, scale if known and your town and country."
+            "title": "Tell us about the piece",
+            "text": "Character and studio, scale if you know it, and where you are based."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "title": "Tell us about its condition",
-            "text": "Mention any chips, repairs or missing parts. Tell us whether you have the original box and inserts."
+            "title": "Describe the condition",
+            "text": "Original box and inserts, any repairs, chips, loose parts or missing accessories."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "title": "Send clear photos",
-            "text": "Show the front, sides, base and any damage."
+            "title": "Share photographs",
+            "text": "Several angles in good light, including the base and any damage."
           }
         },
         "s4": {
           "type": "step",
           "settings": {
-            "title": "Get a reply by email",
-            "text": "We buy statues directly. If we can make an offer, we’ll explain the price and how handover would work."
+            "title": "We respond with an offer",
+            "text": "We buy outright. If we can make an offer we will set it out by email, with no obligation on you to accept."
           }
         }
       },
@@ -49,11 +58,11 @@
         "s4"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "What to send",
-        "body": "",
-        "button_label": "",
-        "button_link": ""
+        "eyebrow": "How it works",
+        "heading": "Two ways to tell us",
+        "body": "<p><strong>Email is quickest.</strong> Send photographs straight to <a href=\"mailto:sultan@sultanofstatues.com\">sultan@sultanofstatues.com</a> — no form first, no waiting for a reply before you can attach them.</p><p>Useful shots: the whole piece from the front, each side, the base, and a close-up of any chip, repair or missing part. Add the character and studio, the scale if you know it, whether you have the original box and inner packaging, and roughly where you are in the UK.</p><p>Prefer a form? Use the one below and we will reply from a monitored address you can attach photographs to.</p>",
+        "button_label": "Email sultan@sultanofstatues.com",
+        "button_link": "mailto:sultan@sultanofstatues.com?subject=Statue%20for%20sale"
       }
     },
     "enquiry": {
@@ -96,16 +105,16 @@
       ],
       "settings": {
         "anchor": "enquiry",
-        "eyebrow": "",
-        "heading": "Use the enquiry form",
-        "body": "<p>Start with the details below. You can email photos separately.</p>",
-        "note": "",
+        "eyebrow": "Enquiry",
+        "heading": "Or send us the details",
+        "body": "<p>The more detail you give, the closer our first reply will be to a firm offer.</p>",
+        "note": "Sending an enquiry does not commit you to anything, and nothing is agreed until you accept an offer in writing.",
         "show_location": true,
         "message_label": "Tell us about the piece or collection",
-        "message_hint": "Include your location and any condition details we should know about.",
-        "photo_note": "Email photos to sultan@sultanofstatues.com using the same email address so we can match them to your enquiry.",
+        "message_hint": "Character, studio, scale if known, condition, original box and inner packaging, any repairs or missing parts, and your rough location in the UK.",
+        "photo_note": "Photographs are better sent by email — this form cannot take attachments. Send them to sultan@sultanofstatues.com and we will match them to your enquiry.",
         "submit": "Send enquiry",
-        "success": "Thank you. Your enquiry has been sent. We will reply by email."
+        "success": "Thank you — your enquiry has been sent. We will reply by email."
       }
     }
   },

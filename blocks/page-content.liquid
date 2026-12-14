@@ -1,7 +1,7 @@
 
 
 <div
-  class="page-content{% if page.handle == 'delivery-and-guarantee' %} sos-delivery-content{% endif %}"
+  class="page-content"
   style="
     {% if block.settings.text_color != blank %}
       --color: {{ block.settings.text_color }};
@@ -10,14 +10,7 @@
   "
 >
   <rte-formatter>
-    {%- if page.handle == 'delivery-and-guarantee' -%}
-      {{ page.content
-        | replace: '<h2 id="delivery">Getting it home</h2>', '<h2 id="delivery" class="sos-delivery-offer-heading">The Full Offer</h2>'
-        | replace: '<h3>Collect free in London</h3>', '<h3 id="collection">Collect free in London</h3>'
-        | replace: 'That is the price Shopify charges at checkout.', 'Shopify confirms the final delivery charge after you enter your address at checkout.' }}
-    {%- else -%}
-      {{ page.content }}
-    {%- endif -%}
+    {{ page.content }}
   </rte-formatter>
 </div>
 

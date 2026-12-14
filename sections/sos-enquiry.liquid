@@ -55,6 +55,7 @@
             var params = new URLSearchParams(location.search);
             var piece = params.get('piece');
             var about = params.get('about');
+            var postcode = params.get('postcode');
             if (!piece && !about) return;
             var root = document.getElementById({{ s.anchor | default: 'enquiry' | json }});
             if (!root) return;
@@ -62,7 +63,9 @@
             // The topic. Without this the link pre-fills the piece and leaves
             // the person to work out why they are writing to us.
             var TOPICS = {
-              delivery: 'Shipping enquiry',
+              delivery: 'Delivery price for my postcode',
+              assembly: 'In-home assembly',
+              storage: 'Original box storage',
               buyback: 'Selling a statue to you'
             };
             if (about) {
@@ -70,7 +73,9 @@
               if (topicField) { topicField.value = TOPICS[about] || about; }
               var body = root.querySelector('textarea[name="contact[body]"]');
               if (body && !body.value && about === 'delivery') {
-                body.value = 'Please let me know the shipping options for this statue. Destination country and city: ';
+                body.value = postcode
+                  ? 'Please quote personal delivery to ' + postcode + '.'
+                  : 'Please quote personal delivery to my postcode: ';
               }
             }
 

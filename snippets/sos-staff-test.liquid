@@ -1,0 +1,23 @@
+{%- comment -%}
+  Staff-test switch: opening ?staff_test=1 persists a local marker and disables
+  the Sultan GA4 measurement ID on this browser. It is intentionally local to
+  the browser and does not affect customer traffic.
+{%- endcomment -%}
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('staff_test') === '1') {
+      try { window.localStorage.setItem('sos_staff_test', '1'); } catch (e) {}
+    }
+    var active = false;
+    try { active = window.localStorage.getItem('sos_staff_test') === '1'; } catch (e) {}
+    if (active) {
+      window['ga-disable-G-ZRTH4CQK2W'] = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'sos_staff_test' });
+    }
+  })();
+</script>
+<script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NQPR8XW4');
+</script>

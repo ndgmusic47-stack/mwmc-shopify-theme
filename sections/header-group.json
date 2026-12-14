@@ -141,10 +141,7 @@
         "logo_mode": "lockup",
         "emblem_asset": "sos-emblem.png",
         "emblem_height": 52,
-        "nav_source": "theme",
-        "announcement": "Pre-owned resin statues",
-        "announcement_detail": "UK delivery and international shipping available",
-        "announcement_url": "/pages/delivery-and-guarantee#collection"
+        "nav_source": "theme"
       },
       "blocks": {
         "nav1": {
@@ -192,7 +189,7 @@
         "nav6": {
           "type": "nav_item",
           "settings": {
-            "label": "How to Buy Resin Statues",
+            "label": "The Collector's Journey",
             "url": "/blogs/news"
           }
         }
