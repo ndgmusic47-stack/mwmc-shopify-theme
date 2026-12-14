@@ -80,11 +80,11 @@
       </div>
 
       {%- capture social_links -%}
-        <a class="sos-btn sos-social__primary" href="https://www.youtube.com/@SultanOfStatues" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/sultanofstatues/?hl=en" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@sultanofstatues" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://uk.pinterest.com/sultan_of_statues/" target="_blank" rel="noopener">Pinterest</a>
-        <a href="https://www.facebook.com/profile.php?id=61595835342958" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@SultanOfStatues" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">{% render 'sos-social-icon', name: 'youtube' %}</a>
+        <a href="https://www.instagram.com/sultanofstatues/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{% render 'sos-social-icon', name: 'instagram' %}</a>
+        <a href="https://www.tiktok.com/@sultanofstatues" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">{% render 'sos-social-icon', name: 'tiktok' %}</a>
+        <a href="https://uk.pinterest.com/sultan_of_statues/" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest">{% render 'sos-social-icon', name: 'pinterest' %}</a>
+        <a href="https://www.facebook.com/profile.php?id=61595835342958" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">{% render 'sos-social-icon', name: 'facebook' %}</a>
       {%- endcapture -%}
       <div class="sos-footer__social">
         <img class="sos-footer__social-emblem" src="{{ 'sos-emblem@3x.png' | asset_url }}" width="245" height="216" alt="" loading="lazy" decoding="async">

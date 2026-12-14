@@ -41,13 +41,13 @@
         }
       },
       "block_order": [
-        "b1",
         "b2",
+        "b1",
         "b4"
       ],
       "settings": {
-        "eyebrow": "Delivery & Guarantee",
-        "heading": "The Full Offer",
+        "eyebrow": "",
+        "heading": "Delivery & Guarantee",
         "lede": "See shipping options, free London collection, our handover guarantee and how to get a buy-back quote.",
         "support_email": "sultan@sultanofstatues.com"
       }

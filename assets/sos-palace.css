@@ -1790,11 +1790,11 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
 .sos-gpage__head { max-width: 54ch; }
 .sos-gpage__title { font-size: var(--sos-fs-h2); margin: 0.35rem 0 0.9rem; }
 .sos-gpage__grid {
-  margin-top: clamp(1.75rem, 4vw, 3rem);
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start;
+  max-width: 48rem;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+  min-width: 0;
 }
-.sos-gpage__block { padding-block: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid rgba(176,140,74,0.26); }
+.sos-gpage__block { scroll-margin-top: calc(var(--header-group-height, 5rem) + 1rem); padding-block: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid rgba(176,140,74,0.26); }
 .sos-gpage__block:first-child { border-top: 0; padding-top: 0; }
 .sos-gpage__h { margin: 0 0 0.6rem; font-size: 1.22rem; font-weight: 600; color: var(--sos-ink); }
 .sos-gpage__status {
@@ -1802,14 +1802,16 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
   background: rgba(176,140,74,0.14); border: 1px solid rgba(176,140,74,0.45);
   font-size: 0.86rem; color: var(--sos-bronze-text);
 }
-.sos-gpage__aside { position: sticky; top: 104px; display: grid; gap: 1rem; }
+.sos-gpage__aside {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(176,140,74,0.26);
+}
 .sos-gpage__support { margin: 0; font-size: 0.94rem; color: var(--sos-ink-soft); }
 .sos-gpage__support a { color: var(--sos-terracotta); font-weight: 600; }
 .sos-gpage__cta .sos-btn { width: 100%; justify-content: center; }
-@media (max-width: 1000px) {
-  .sos-gpage__grid { grid-template-columns: minmax(0, 1fr); }
-  .sos-gpage__aside { position: static; }
-}
 
 /* --------------------------------------------------------------------------
    Cost panel. Two groups with different truth values — paid today, arranged
@@ -2210,12 +2212,17 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
   align-items: center;
   gap: 0.55rem 1rem;
 }
-.sos-social__links a:not(.sos-btn) {
+.sos-social__links a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   color: inherit;
-  text-underline-offset: 0.24em;
-  font-size: 0.94rem;
+  border: 1px solid rgb(176 140 74 / 50%);
+  border-radius: 50%;
 }
-.sos-social__links .sos-btn { min-height: 44px; }
+.sos-social__links a:hover { color: var(--sos-gold-light); border-color: currentColor; }
+.sos-social__links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .sos-social-dialog {
   position: fixed;
   inset: 0;
