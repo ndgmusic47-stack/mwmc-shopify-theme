@@ -1926,3 +1926,12 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
   font-size: 0.85rem;
   color: var(--sos-on-dark-soft);
 }
+.sos-footer__social{display:grid;grid-template-columns:clamp(64px,10vw,126px) minmax(0,max-content);justify-content:center;align-items:center;gap:clamp(.75rem,2.5vw,1.75rem);padding-block:clamp(1.5rem,3vw,2.5rem);text-align:center;border-top:1px solid rgb(176 140 74 / 28%)}
+.sos-footer__social-emblem{display:block;width:100%;height:auto}
+.sos-footer__social-copy .sos-footer__h{margin:0 0 .6rem}
+.sos-footer__social .sos-social__links{justify-content:center}
+@media (max-width:540px){.sos-footer__social{grid-template-columns:minmax(0,1fr);justify-items:center}.sos-footer__social-emblem{width:64px}}
+.sos-social__links{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem}
+.sos-social__links a{display:inline-grid;place-items:center;width:44px;height:44px;color:inherit;border:1px solid rgb(176 140 74 / 50%);border-radius:50%}
+.sos-social__links a:hover{color:var(--sos-gold-light);border-color:currentColor}
+.sos-social__links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

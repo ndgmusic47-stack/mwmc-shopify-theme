@@ -95,12 +95,10 @@
       {%- render 'theme-editor' -%}
     {% endif %}
 
-    {%- render 'sos-staff-test' -%}
     {{ content_for_header }}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} sos-t-{{ request.page_type }}{% if template.name == 'collection' %} sos-collection-page{% endif %}">
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQPR8XW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}
