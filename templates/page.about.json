@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "banner": {
@@ -14,16 +5,23 @@
       "settings": {
         "eyebrow": "About",
         "heading": "Sultan of Statues",
-        "body": "Pre-owned collectible statues, bought and sold outright in the UK."
+        "body": "Pre-owned collectible statues, bought and sold outright."
       }
     },
     "story": {
       "type": "sos-prose",
       "settings": {
         "heading": "What we do",
-        "body": "<p>Sultan of Statues is a UK-based collectible statue business. We buy and sell collectible statues — resin and polystone display pieces from specialist studios.</p><p>Every piece is described as accurately as we can. Where we do not yet know a detail — edition size, exact scale, the full contents of a box — we say so rather than guess.</p>",
+        "body": "<p>We buy and sell pre-owned resin and polystone statues from specialist studios.</p><p>Every piece is described as accurately as we can. Where we do not yet know a detail, such as the edition size, exact scale or contents of a box, we say so.</p>",
         "button_label": "Explore the collection",
         "button_link": "/collections/one-piece-statues"
+      }
+    },
+    "ownership": {
+      "type": "sos-prose",
+      "settings": {
+        "heading": "Who owns Sultan of Statues",
+        "body": "<p>Sultan of Statues is owned and operated by <a href=\"https://www.prosaria.co.uk\">Prosaria</a>, a UK company that buys and builds businesses in the hobby and collectables industry. The same people who run Prosaria run this shop: we buy the stock, photograph it, price it and arrange delivery.</p>"
       }
     },
     "invite": {
@@ -41,6 +39,7 @@
   "order": [
     "banner",
     "story",
+    "ownership",
     "invite"
   ]
 }

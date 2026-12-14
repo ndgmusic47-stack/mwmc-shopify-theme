@@ -17,7 +17,7 @@
   <section class="sos-cart">
     <div class="sos-wrap">
 
-      <p class="sos-eyebrow">{{ s.eyebrow }}</p>
+      {%- if s.eyebrow != blank and s.eyebrow != s.heading -%}<p class="sos-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       <h1 class="sos-display sos-cart__title">{{ s.heading }}</h1>
 
       {%- if cart.item_count == 0 -%}
@@ -63,13 +63,14 @@
                     buyer who had chosen delivery.
                   {%- endcomment -%}
                   {%- for prop in line.properties -%}
-                    {%- if prop.last != blank and prop.first != 'For' -%}
-                      <p class="sos-cart__next"><span>{{ prop.first }}:</span> {{ prop.last }}</p>
+                    {%- assign initial = prop.first | slice: 0 -%}
+                    {%- assign retired_properties = 'Fulfilment,Delivery postcode,Box storage' | split: ',' -%}
+                    {%- if prop.last != blank and initial != '_' -%}
+                      {%- if retired_properties contains prop.first -%}{%- continue -%}{%- endif -%}
+                      <p class="sos-cart__next"><span>{{ prop.first | escape }}:</span> {{ prop.last | escape }}</p>
                     {%- endif -%}
                   {%- endfor -%}
-                  {%- if line.requires_shipping == false -%}
-                    <p class="sos-cart__next">Added to this order — nothing to collect or deliver.</p>
-                  {%- endif -%}
+
                 </div>
 
                 <div class="sos-cart__qty">
@@ -95,33 +96,6 @@
                 <span>Subtotal</span>
                 <strong>{{ cart.total_price | money }}</strong>
               </div>
-              {%- comment -%}
-                Shopify will not quote a local delivery rate until the address
-                is confirmed at checkout, so the bag cannot show the final
-                figure. It can at least say what is coming and how much, from
-                the quote made on the product page, instead of letting the
-                total jump without warning.
-              {%- endcomment -%}
-              {%- assign quoted_postcode = '' -%}
-              {%- for line in cart.items -%}
-                {%- assign pc = line.properties['Delivery postcode'] -%}
-                {%- if pc != blank -%}{%- assign quoted_postcode = pc -%}{%- endif -%}
-              {%- endfor -%}
-              {%- if quoted_postcode != blank -%}
-                <div class="sos-cart__row sos-cart__row--pending">
-                  <span>Personal delivery to {{ quoted_postcode }}</span>
-                  <strong data-sos-cart-delivery
-                          data-zones="{{ 'sos-delivery-zones.json' | asset_url }}"
-                          data-postcode="{{ quoted_postcode }}">added at checkout</strong>
-                </div>
-                <p class="sos-cart__note sos-cart__handoff">
-                  On the next screen, choose <strong>Ship</strong> and enter
-                  <strong>{{ quoted_postcode }}</strong>. Your {{ '' }}<span data-sos-cart-delivery-echo>delivery</span>
-                  charge appears once the address is confirmed — Shopify only
-                  prices it then. Pick <strong>Pickup</strong> only if you have
-                  changed your mind and want to collect.
-                </p>
-              {%- endif -%}
               {%- if s.tax_note != blank -%}
                 <p class="sos-cart__note">{{ s.tax_note }}</p>
               {%- endif -%}
@@ -142,6 +116,7 @@
                 desktop and mobile alike; the full wording lives on the
                 Delivery & Guarantee page and is identical, from one snippet.
               {%- endcomment -%}
+              {% render 'sos-payment-badges' %}
               <div class="sos-cart__guarantee">
                 {% render 'sos-guarantee', variant: 'inline' %}
               </div>

@@ -1,41 +1,5 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "palace_hero": {
-      "type": "sos-hero",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Bring your favourite character",
-        "heading_accent": "home.",
-        "body": "We drive your statue to you and carry it in, or you collect free in London. Set-up in your chosen spot and original box storage are optional extras.",
-        "button_label": "Explore the collection",
-        "button_link": "/collections/one-piece-statues",
-        "button2_label": "Check my postcode",
-        "button2_link": "/pages/delivery-and-guarantee",
-        "actions_note": "",
-        "desktop_stem": "sos-hero-palace-desktop",
-        "desktop_widths": "900,1280,1774",
-        "mobile_stem": "sos-hero-palace-mobile",
-        "mobile_widths": "480,672,860",
-        "plate_width": 1774,
-        "plate_height": 683,
-        "plate_alt": "Gear 5 Luffy statue on a gold-trimmed pedestal in a sunlit palace gallery, with arches opening onto a blue sky",
-        "focal_point": "50% 62%",
-        "piece_stem": "",
-        "plate_caption": "",
-        "mobile_width": 860,
-        "mobile_height": 752,
-        "primary_collection": "one-piece-statues"
-      }
-    },
     "gallery": {
       "type": "sos-collection",
       "blocks": {
@@ -84,7 +48,7 @@
             "image_asset": "sos-statue-law.webp",
             "maker": "Monkey D Studio",
             "name": "Trafalgar Law",
-            "scale": "1/6 scale — resin",
+            "scale": "1/6 scale, resin",
             "price_note": "",
             "link": "/pages/contact",
             "tag": "",
@@ -97,7 +61,7 @@
             "image_asset": "sos-statue-luffy-redroc.webp",
             "maker": "Monkey D Studio",
             "name": "Red Roc Luffy",
-            "scale": "1/6 scale — resin",
+            "scale": "1/6 scale, resin",
             "price_note": "",
             "link": "/pages/contact",
             "tag": "",
@@ -110,7 +74,7 @@
             "image_asset": "sos-statue-sabo.webp",
             "maker": "Jimei Palace",
             "name": "Sabo",
-            "scale": "1/6 scale — resin",
+            "scale": "1/6 scale, resin",
             "price_note": "",
             "link": "/pages/contact",
             "tag": "",
@@ -127,127 +91,32 @@
         "s6"
       ],
       "settings": {
-        "eyebrow": "The Collection",
-        "heading": "Pre-owned anime statues",
-        "link_label": "See the One Piece collection",
+        "eyebrow": "",
+        "heading": "One Piece resin statues",
+        "link_label": "Shop One Piece",
         "link_url": "/collections/one-piece-statues",
         "products_to_show": 6,
         "empty_heading": "The collection is being prepared",
         "empty_body": "New pieces are added as we find them.",
         "foot_label": "",
-        "foot_url": ""
+        "foot_url": "",
+        "catalogue_intro": "Shop pre-owned resin statues. Explore shipping options or arrange free London collection."
       }
     },
     "sell": {
       "type": "sos-prose",
       "settings": {
         "tint": true,
-        "eyebrow": "Sell your statues",
+        "eyebrow": "",
         "heading": "Have a piece to sell?",
-        "body": "<p>We buy statues outright — no commission, and we don't sell on your behalf. Tell us what you have and we'll come back with an offer.</p>",
+        "body": "<p>Send photos and details for a free quote.</p>",
         "button_label": "Sell your statues",
         "button_link": "/pages/sell-to-us"
-      }
-    },
-    "reasons": {
-      "type": "sos-reasons",
-      "blocks": {
-        "r1": {
-          "type": "reason",
-          "settings": {
-            "title": "Personal delivery",
-            "text": "Your price by postcode, before you buy. Or collect free in London.",
-            "link_label": "Prices and bands",
-            "link": "/pages/delivery-and-guarantee"
-          }
-        },
-        "r2": {
-          "type": "reason",
-          "settings": {
-            "title": "Free buy-back quote",
-            "text": "Ready to sell? We assess the piece and make an offer if it qualifies.",
-            "link_label": "How buy-back works",
-            "link": "/pages/delivery-and-guarantee#buy-back"
-          }
-        },
-        "r3": {
-          "type": "reason",
-          "settings": {
-            "title": "Hassle-Free Handover Guarantee",
-            "text": "Damaged, missing a listed part, or not as described? Full refund, and we collect.",
-            "link_label": "Read the guarantee",
-            "link": "/pages/delivery-and-guarantee#guarantee"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3"
-      ],
-      "settings": {
-        "heading": ""
-      }
-    },
-    "journey": {
-      "type": "sos-journey",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "title": "Choose your piece",
-            "text": "Ask us anything first — we will send extra photographs of any detail."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "title": "Check your postcode",
-            "text": "Your delivery price appears on the statue’s page before you buy."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "title": "We bring it, or you collect",
-            "text": "One of us drives it to your door and carries it in. Collection in London is free."
-          }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "title": "Optional set-up and box storage",
-            "text": "We can assemble it where you want it (£49) and keep the original box (first month free, then £19.99 a month)."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "From order to display",
-        "body": "<p>A statue is not a parcel. Here is what happens between your order and the piece standing in your home.</p>",
-        "button_label": "Delivery & Guarantee",
-        "button_link": "/pages/delivery-and-guarantee",
-        "tint": true,
-        "image": "",
-        "image_asset": "sos-statue-luffy-redroc.webp",
-        "image_alt": "Red Roc Luffy resin statue by Monkey D Studio",
-        "caption": "Red Roc Luffy, 1/6 scale — the piece as it stands today.",
-        "image_width": 1069,
-        "image_height": 1520
       }
     }
   },
   "order": [
-    "palace_hero",
-    "reasons",
     "gallery",
-    "journey",
     "sell"
   ]
 }

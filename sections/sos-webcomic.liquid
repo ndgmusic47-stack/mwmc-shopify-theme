@@ -52,7 +52,7 @@
               assign b = block.settings
               assign n = forloop.index
               assign has_overlay = false
-              for i in (1..3)
+              for i in (1..4)
                 assign tkey = 'bubble' | append: i | append: '_text'
                 assign pkey = 'bubble' | append: i | append: '_pos'
                 assign txt = b[tkey]
@@ -103,7 +103,7 @@
                     and re-homed below it on narrow screens by CSS alone, so
                     the markup order stays the reading order either way.
                   {%- endcomment -%}
-                  {%- for i in (1..3) -%}
+                  {%- for i in (1..4) -%}
                     {%- liquid
                       assign tkey = 'bubble' | append: i | append: '_text'
                       assign skey = 'bubble' | append: i | append: '_speaker'
@@ -125,7 +125,7 @@
 
                 {%- comment -%} The strip beneath: "below" bubbles, plus every bubble on mobile. {%- endcomment -%}
                 <figcaption class="sos-comic__below">
-                  {%- for i in (1..3) -%}
+                  {%- for i in (1..4) -%}
                     {%- liquid
                       assign tkey = 'bubble' | append: i | append: '_text'
                       assign skey = 'bubble' | append: i | append: '_speaker'
@@ -225,11 +225,11 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .sos-comic { padding: clamp(2rem, 6vw, 4.5rem) 0; }
-  .sos-wrap--narrow { max-width: 62rem; margin-inline: auto; }
+  .sos-comic { display: grid; justify-items: center; width: 100%; padding: clamp(2rem, 6vw, 4.5rem) 0; }
+  .sos-comic > .sos-wrap--narrow { width: min(100%, 62rem); min-width: 0; margin-inline: auto; }
 
-  .sos-comic__head { text-align: center; margin-bottom: 1.75rem; }
-  .sos-comic__title { margin: 0.4rem 0 0.8rem; }
+  .sos-comic__head { display: grid; justify-items: center; text-align: center; margin-bottom: 1.75rem; }
+  .sos-comic__title { margin: 0.4rem auto 0.8rem; max-width: 24ch; text-align: center; text-wrap: balance; }
   .sos-comic__standfirst { max-width: 46ch; margin-inline: auto; }
   .sos-comic__intro, .sos-comic__outro { max-width: 60ch; margin-inline: auto; }
   .sos-comic__outro { margin-top: clamp(2rem, 5vw, 3.25rem); }
@@ -247,7 +247,7 @@
 
   .sos-comic__strip { margin-top: clamp(2rem, 5vw, 3rem); }
   .sos-comic__scene + .sos-comic__scene { margin-top: clamp(2.25rem, 6vw, 4rem); }
-  .sos-comic__figure { margin: 0; }
+  .sos-comic__figure { max-width: 40rem; margin-inline: auto; }
 
   .sos-comic__art {
     position: relative;
@@ -444,6 +444,19 @@
             { "value": "below", "label": "Below the artwork" }
           ] },
         { "type": "checkbox", "id": "bubble3_tail", "label": "Show tail", "default": false },
+
+        { "type": "header", "content": "Bubble 4" },
+        { "type": "text", "id": "bubble4_speaker", "label": "Speaker" },
+        { "type": "textarea", "id": "bubble4_text", "label": "Dialogue" },
+        { "type": "select", "id": "bubble4_pos", "label": "Placement", "default": "below",
+          "options": [
+            { "value": "top-left", "label": "Over artwork — top left" },
+            { "value": "top-right", "label": "Over artwork — top right" },
+            { "value": "bottom-left", "label": "Over artwork — bottom left" },
+            { "value": "bottom-right", "label": "Over artwork — bottom right" },
+            { "value": "below", "label": "Below the artwork" }
+          ] },
+        { "type": "checkbox", "id": "bubble4_tail", "label": "Show tail", "default": false },
 
         { "type": "header", "content": "Narration" },
         { "type": "textarea", "id": "narration", "label": "Caption", "info": "Optional line beneath the scene." }

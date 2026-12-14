@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "comic": {
@@ -200,11 +191,11 @@
         "scene8"
       ],
       "settings": {
-        "eyebrow": "The Collector’s Journey — Episode 001 · The Statue That Looked Perfect",
+        "eyebrow": "",
         "heading": "7 Things to Check Before Buying a Pre-Owned Resin Statue",
-        "standfirst": "<p>A listing can look perfect and still hide the thing that matters. Here is what to check, told as a story and then as a checklist.</p>",
+        "standfirst": "",
         "intro": "<p>Buying a pre-owned resin statue well comes down to seven checks: identify the exact statue, studio and edition; ask for photographs of the actual item; look for damage and repairs; confirm every component is present; verify the original packaging; plan for dimensions, weight and delivery; and total the real cost including what protection you have if it arrives wrong. Episode 001 follows three collectors making every one of those checks the hard way.</p>",
-        "fiction_note": "These scenes are illustrated fiction. The statue in the story is drawn, not photographed. Real condition evidence is always actual-item photography — every piece we list is photographed as it stands.",
+        "fiction_note": "",
         "outro": "",
         "share_asset": "collectors-journey-ep001-share.jpg"
       }
@@ -223,7 +214,7 @@
           "type": "step",
           "settings": {
             "title": "Request clear photographs of the actual statue",
-            "text": "Studio renders are made before production and show the piece at its best. What you are buying is one specific example that has been owned and displayed. Ask for photographs of that example, taken recently, in daylight, from several angles — and treat reluctance as information."
+            "text": "Studio renders are made before production and show the piece at its best. What you are buying is one specific example that has been owned and displayed. Ask for photographs of that example, taken recently, in daylight, and from several angles. Pay attention if the seller hesitates to share them."
           }
         },
         "p3": {
@@ -275,7 +266,7 @@
         "tint": true,
         "eyebrow": "The checklist",
         "heading": "The seven checks in full",
-        "body": "<p>The story above is fiction. These checks are not — they are the questions worth asking of any pre-owned resin statue, wherever you buy it.</p>",
+        "body": "<p>Use this checklist when buying a pre-owned resin statue, wherever you shop.</p>",
         "button_label": "",
         "button_link": ""
       }
@@ -286,15 +277,17 @@
         "tint": false,
         "eyebrow": "",
         "heading": "How we handle this",
-        "body": "<p>Every piece in our <a href=\"/collections/one-piece-statues\">One Piece collection</a> is photographed as it stands, with its condition described as we find it and its original packaging listed where it is included. Delivery is priced by postcode before you add anything to a basket, and the <a href=\"/pages/delivery-and-guarantee\">Hassle-Free Handover Guarantee</a> sets out what happens if a piece arrives damaged, missing a listed part or not as described.</p><p>Chasing a specific statue, studio or edition? <a href=\"/pages/contact\">Tell us what you’re after</a> and we’ll let you know if one reaches us.</p>",
+        "body": "<p>Every piece in our <a href=\"/collections/one-piece-statues\">One Piece collection</a> is photographed as it stands, with its condition described as we find it and its original packaging listed where it is included. See our shipping and collection options before ordering, and the <a href=\"/pages/delivery-and-guarantee\">Hassle-Free Handover Guarantee</a> sets out what happens if a piece arrives damaged, missing a listed part or not as described.</p><p>Chasing a specific statue, studio or edition? <a href=\"/pages/contact\">Tell us what you’re after</a> and we’ll let you know if one reaches us.</p>",
         "button_label": "See the collection",
         "button_link": "/collections/one-piece-statues"
       }
-    }
+    },
+    "keep_reading": {"type": "sos-journey-related", "settings": {}}
   },
   "order": [
     "comic",
     "checklist",
-    "close"
+    "close",
+    "keep_reading"
   ]
 }

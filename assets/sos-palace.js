@@ -80,296 +80,46 @@
   document.addEventListener('shopify:section:load', boot);
 })();
 
-/* ---------------------------------------------------------------------------
-   Cost panel: the whole cost of owning the piece, before Add to bag.
-
-   Delivery prices come from assets/sos-delivery-zones.json, generated from the
-   same table that produced the Shopify Local delivery zones. Shopify gives the
-   storefront no way to ask what a local delivery costs, so the table is
-   mirrored rather than queried; regenerate the asset whenever a price or zone
-   changes or the two will drift.
-
-   Postcode matching copies Shopify's prefix rule. The lists are disjoint by
-   construction, so at most one entry can match; no match means we have no
-   published price for that address and the panel says so rather than guessing.
-
-   Assembly is a real product, so ticking it adds a second line to the basket
-   and Shopify charges it. Storage cannot be charged until a subscriptions app
-   exists, and its first month is free anyway, so it rides along as a request.
---------------------------------------------------------------------------- */
+/* Collection controls progressively enhance the pre-rendered product links. */
 (function () {
-  var data = null;
-  var loading = null;
+  function boot() {
+    document.querySelectorAll('[data-sos-catalogue]').forEach(function (catalogue) {
+      var tools = catalogue.querySelector('[data-sos-catalogue-tools]');
+      if (!tools || tools.dataset.ready) return;
+      var grid = catalogue.querySelector('.sos-grid');
+      var cards = Array.from(grid.querySelectorAll('[data-sos-retail-card]'));
+      if (!cards.length) return;
+      var studio = tools.querySelector('[data-sos-studio]');
+      var sort = tools.querySelector('[data-sos-sort]');
+      var stock = tools.querySelector('[data-sos-in-stock]');
+      var count = tools.querySelector('[data-sos-count]');
+      Array.from(new Set(cards.map(function (card) { return card.dataset.studio; })))
+        .filter(Boolean).sort().forEach(function (name) { studio.add(new Option(name, name)); });
 
-  function money(pence) { return '£' + (pence / 100).toFixed(2); }
-
-  function outward(raw) {
-    if (!raw) return null;
-    var s = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
-    var m = s.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/);
-    if (m) return m[1];
-    return /^[A-Z]{1,2}\d[A-Z\d]?$/.test(s) ? s : null;
-  }
-
-  function bandFor(outcode) {
-    if (!data || !outcode) return null;
-    for (var len = outcode.length; len >= 1; len--) {
-      var key = outcode.slice(0, len);
-      if (Object.prototype.hasOwnProperty.call(data.zones, key)) {
-        return data.bands[data.zones[key]];
-      }
-    }
-    return null;
-  }
-
-  /** "Over 300 to 400 return miles" -> "300 to 400 miles there and back". */
-  function humanRange(label) {
-    var m = String(label).match(/(\d[\d,]*)\s*to\s*(\d[\d,]*)/);
-    if (m) return m[1] + ' to ' + m[2] + ' miles there and back';
-    var up = String(label).match(/Up to\s*(\d[\d,]*)/);
-    if (up) return 'under ' + up[1] + ' miles there and back';
-    return label;
-  }
-
-  function load(url) {
-    if (data) return Promise.resolve(data);
-    if (!loading) {
-      loading = fetch(url)
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (j) { data = j; return j; });
-    }
-    return loading;
-  }
-
-  function initPanel(root) {
-    var price = parseInt(root.dataset.price, 10) || 0;
-    var variantId = root.dataset.variant;
-    var piece = root.dataset.piece || '';
-    var enquiry = root.dataset.enquiry || '/pages/contact';
-    var assemblyVariant = root.dataset.assemblyVariant || null;
-    var assemblyPrice = parseInt(root.dataset.assemblyPrice, 10) || 0;
-
-    var state = { method: 'collection', deliveryPence: null, postcode: '', assembly: false, storage: false };
-
-    var q = function (sel) { return root.querySelector(sel); };
-    var postcodeRow = q('[data-sos-postcode-row]');
-    var postcodeInput = q('[data-sos-postcode]');
-    var msg = q('[data-sos-postcode-msg]');
-    var deliveryPriceEl = q('[data-sos-delivery-price]');
-    var whereEl = q('[data-sos-delivery-where]');
-    var prop = function (name) { return root.querySelector('[data-sos-prop="' + name + '"]'); };
-
-    function setLine(name, text) {
-      var line = root.querySelector('[data-sos-line="' + name + '"]');
-      var amount = root.querySelector('[data-sos-amount="' + name + '"]');
-      if (!line || !amount) return;
-      if (text === null) { line.hidden = true; return; }
-      line.hidden = false;
-      amount.textContent = text;
-    }
-
-    function render() {
-      var due = price;
-
-      if (state.method === 'delivery' && state.deliveryPence !== null) {
-        due += state.deliveryPence;
-        setLine('delivery', money(state.deliveryPence));
-        if (whereEl) whereEl.textContent = 'to ' + state.postcode;
-      } else {
-        setLine('delivery', null);
-      }
-
-      if (state.assembly && assemblyVariant) {
-        due += assemblyPrice;
-        setLine('assembly', money(assemblyPrice));
-      } else {
-        setLine('assembly', null);
-      }
-
-      setLine('storage', state.storage ? '£0.00' : null);
-      root.querySelector('[data-sos-amount="due"]').textContent = money(due);
-
-      prop('method').value = state.method === 'delivery'
-        ? 'Personal delivery' + (state.postcode ? ' to ' + state.postcode : '')
-        : 'Collection in London';
-
-      var pc = prop('postcode');
-      pc.disabled = !(state.method === 'delivery' && state.postcode);
-      pc.value = state.postcode;
-
-      var st = prop('storage');
-      st.disabled = !state.storage;
-      st.value = 'Interest registered — nothing charged at checkout. First month free from box collection, then £19.99 a month, invoiced monthly once agreed';
-    }
-
-    function quote(raw) {
-      var code = outward(raw);
-
-      if (!code) {
-        state.deliveryPence = null;
-        state.postcode = '';
-        msg.textContent = raw && raw.trim()
-          ? 'That does not look like a UK postcode — could you check it?'
-          : 'Pop your postcode in and we will price it straight away.';
-        msg.className = 'sos-costs__msg is-warn';
-        deliveryPriceEl.textContent = 'Tell us where';
-        render();
-        return;
-      }
-
-      var band = bandFor(code);
-
-      if (!band) {
-        state.deliveryPence = null;
-        state.postcode = code;
-        msg.innerHTML = 'We would love to bring it to ' + code +
-          ', but that journey needs a price from us rather than a table — ' +
-          'a ferry, or simply a very long way. ' +
-          '<a href="' + enquiry + '?piece=' + encodeURIComponent(piece) +
-          '&about=delivery&postcode=' + encodeURIComponent(code) +
-          '">Ask us for a delivery quote</a> and we will come back to you.';
-        msg.className = 'sos-costs__msg is-warn';
-        deliveryPriceEl.textContent = 'Quote on request';
-        render();
-        return;
-      }
-
-      state.deliveryPence = band.pence;
-      state.postcode = code;
-      msg.textContent = 'Good news — ' + code + ' is ' + humanRange(band.label) +
-        ' from us, so personal delivery is ' + money(band.pence) + '.';
-      msg.className = 'sos-costs__msg is-ok';
-      deliveryPriceEl.textContent = money(band.pence);
-      render();
-    }
-
-    Array.prototype.forEach.call(root.querySelectorAll('[data-sos-method]'), function (input) {
-      input.addEventListener('change', function () {
-        state.method = input.value;
-        postcodeRow.hidden = state.method !== 'delivery';
-        if (state.method === 'delivery') {
-          load(root.dataset.zones).then(function () {
-            if (postcodeInput.value) quote(postcodeInput.value);
-          }).catch(function () {
-            msg.textContent = 'We could not load delivery prices just now. Please ask us for a quote.';
-            msg.className = 'sos-costs__msg is-warn';
-          });
-        }
-        render();
-      });
-    });
-
-    q('[data-sos-postcode-go]').addEventListener('click', function () {
-      load(root.dataset.zones).then(function () { quote(postcodeInput.value); });
-    });
-    postcodeInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        load(root.dataset.zones).then(function () { quote(postcodeInput.value); });
-      }
-    });
-
-    Array.prototype.forEach.call(root.querySelectorAll('[data-sos-extra]'), function (box) {
-      box.addEventListener('change', function () {
-        state[box.dataset.sosExtra] = box.checked;
-        render();
-      });
-    });
-
-    /* Assembly is its own product, so the basket needs two lines. Shopify's
-       plain form posts one. Intercept and post both together, so the buyer
-       never ends up with the statue and no assembly because one call failed. */
-    var form = document.getElementById('sos-add');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        if (!state.assembly || !assemblyVariant) return; // plain form is fine
-        e.preventDefault();
-        var button = form.querySelector('[name="add"]');
-        if (button) { button.disabled = true; button.dataset.busy = 'true'; }
-
-        var props = {};
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sos-prop]'), function (input) {
-          if (!input.disabled && input.value) {
-            props[input.name.replace(/^properties\[|\]$/g, '')] = input.value;
-          }
+      function update() {
+        var ordered = cards.slice();
+        if (sort.value) ordered.sort(function (a, b) {
+          return (Number(a.dataset.price) - Number(b.dataset.price)) * (sort.value === 'low' ? 1 : -1);
         });
+        var visible = 0;
+        ordered.forEach(function (card) {
+          card.hidden = (studio.value && card.dataset.studio !== studio.value) ||
+            (stock.checked && card.dataset.available !== 'true');
+          if (!card.hidden) visible += 1;
+          grid.append(card);
+        });
+        count.textContent = visible ? visible + (visible === 1 ? ' statue' : ' statues') : 'No statues match these filters.';
+      }
 
-        fetch('/cart/add.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            items: [
-              { id: Number(variantId), quantity: 1, properties: props },
-              { id: Number(assemblyVariant), quantity: 1, properties: { 'For': piece } }
-            ]
-          })
-        })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function () { window.location.href = '/cart'; })
-          .catch(function () {
-            if (button) { button.disabled = false; delete button.dataset.busy; }
-            msg.textContent = 'Something went wrong adding that to your bag. Please try again.';
-            msg.className = 'sos-costs__msg is-warn';
-          });
-      });
-    }
-
-    render();
-  }
-
-  function bootCosts() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-sos-costs]'), function (root) {
-      if (root.dataset.sosReady === 'true') return;
-      root.dataset.sosReady = 'true';
-      initPanel(root);
+      tools.dataset.ready = 'true';
+      tools.hidden = false;
+      tools.addEventListener('change', update);
+      update();
     });
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootCosts);
-  } else {
-    bootCosts();
-  }
-  document.addEventListener('shopify:section:load', bootCosts);
-})();
-
-/* The bag names the delivery charge rather than letting the total jump at
-   checkout. Shopify will not quote a local delivery rate before the address
-   is confirmed, so this is the figure quoted on the product page, from the
-   same mirrored table, labelled as what it is. */
-(function () {
-  var el = document.querySelector('[data-sos-cart-delivery]');
-  if (!el) return;
-  var code = (el.dataset.postcode || '').toUpperCase().replace(/\s+/g, '');
-  var out = code.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/);
-  code = out ? out[1] : code;
-  fetch(el.dataset.zones)
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d) return;
-      for (var len = code.length; len >= 1; len--) {
-        var key = code.slice(0, len);
-        if (Object.prototype.hasOwnProperty.call(d.zones, key)) {
-          var band = d.bands[d.zones[key]];
-          el.textContent = '£' + (band.pence / 100).toFixed(2);
-          return;
-        }
-      }
-    })
-    .catch(function () { /* leave the honest fallback text in place */ });
-})();
-
-/* Echo the quoted amount into the checkout-handoff note, so the buyer knows
-   the figure to expect on the next screen rather than meeting it cold. */
-(function () {
-  var src = document.querySelector('[data-sos-cart-delivery]');
-  var echo = document.querySelector('[data-sos-cart-delivery-echo]');
-  if (!src || !echo) return;
-  var tick = setInterval(function () {
-    var t = src.textContent.trim();
-    if (/^£/.test(t)) { echo.textContent = t + ' delivery'; clearInterval(tick); }
-  }, 200);
-  setTimeout(function () { clearInterval(tick); }, 6000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  document.addEventListener('shopify:section:load', boot);
 })();
 
 /* ---------------------------------------------------------------------------
@@ -444,22 +194,61 @@
 
     /* Lightbox. <dialog> gives Escape, the backdrop and focus handling. */
     var dialog = null;
-    function openZoom() {
+    function renderZoom() {
       var img = shots[index].querySelector('img');
-      if (!img) return;
+      var big = dialog.querySelector('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt || '';
+      var status = dialog.querySelector('[data-sos-zoom-count]');
+      if (status) status.textContent = (index + 1) + ' / ' + shots.length;
+    }
+
+    function stepZoom(direction) {
+      show(index + direction);
+      renderZoom();
+    }
+
+    function openZoom() {
+      if (!shots[index].querySelector('img')) return;
       if (!dialog) {
         dialog = document.createElement('dialog');
         dialog.className = 'sos-gal__dialog';
         dialog.innerHTML =
           '<button type="button" class="sos-gal__close" aria-label="Close">&times;</button>' +
-          '<img class="sos-gal__dialogImg" alt="">';
+          '<img class="sos-gal__dialogImg" alt="">' +
+          (shots.length > 1
+            ? '<div class="sos-gal__dialog-controls"><button type="button" class="sos-btn" data-sos-zoom-prev>Previous</button><span data-sos-zoom-count aria-live="polite"></span><button type="button" class="sos-btn" data-sos-zoom-next>Next</button></div>'
+            : '');
+        dialog.setAttribute('aria-label', 'Enlarged product photographs');
+        if (shots.length > 1) {
+          dialog.querySelector('[data-sos-zoom-prev]').addEventListener('click', function () { stepZoom(-1); });
+          dialog.querySelector('[data-sos-zoom-next]').addEventListener('click', function () { stepZoom(1); });
+          dialog.addEventListener('keydown', function (event) {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            stepZoom(event.key === 'ArrowLeft' ? -1 : 1);
+          });
+          var start = null;
+          var enlarged = dialog.querySelector('img');
+          enlarged.addEventListener('touchstart', function (event) {
+            var point = event.touches[0];
+            start = event.touches.length === 1 ? [point.clientX, point.clientY] : null;
+          }, { passive: true });
+          enlarged.addEventListener('touchcancel', function () { start = null; });
+          enlarged.addEventListener('touchend', function (event) {
+            if (!start) return;
+            var point = event.changedTouches[0];
+            var dx = point.clientX - start[0];
+            var dy = point.clientY - start[1];
+            start = null;
+            if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) stepZoom(dx < 0 ? 1 : -1);
+          }, { passive: true });
+        }
         document.body.appendChild(dialog);
         dialog.querySelector('.sos-gal__close').addEventListener('click', function () { dialog.close(); });
         dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
       }
-      var big = dialog.querySelector('img');
-      big.src = img.currentSrc || img.src;
-      big.alt = img.alt || '';
+      renderZoom();
       if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
     }
     if (zoom) zoom.addEventListener('click', openZoom);
@@ -526,4 +315,36 @@
     waitThenInit();
   }
   document.addEventListener('shopify:section:load', waitThenInit);
+})();
+
+/* Desktop exit prompt. Always keep the social links available in the footer. */
+(function () {
+  var dialog = document.querySelector('[data-sos-social-exit]');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var storageKey = 'sos-social-prompt-seen';
+  try { if (sessionStorage.getItem(storageKey)) return; } catch (error) { /* private browser */ }
+
+  var readyAt = Date.now() + 8000;
+  var close = dialog.querySelector('[data-sos-social-close]');
+  close.addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target !== dialog) return;
+    var bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+
+  document.addEventListener('mouseout', function onExit(event) {
+    if (event.relatedTarget || event.clientY > 4 || Date.now() < readyAt) return;
+    var modals = Array.from(document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]'));
+    if (modals.some(function (modal) {
+      return !modal.closest('[hidden], [aria-hidden="true"]') && modal.getClientRects().length > 0;
+    })) return;
+    if (document.activeElement && document.activeElement.matches('input, textarea, select, [contenteditable="true"]')) return;
+    document.removeEventListener('mouseout', onExit);
+    dialog.showModal();
+    try { sessionStorage.setItem(storageKey, '1'); } catch (error) { /* once on this page */ }
+  });
 })();
