@@ -23,13 +23,17 @@
   <footer class="sos-footer" role="contentinfo">
     <div class="sos-wrap">
       <ul class="sos-store-benefits" aria-label="Shopping with Sultan of Statues">
-        <li><a href="/collections/one-piece-statues">{% render 'sos-icon', name: 'gem' %}<span><strong>UK stock</strong><small>Pre-owned resin statues</small></span></a></li>
-        <li><a href="/pages/delivery-and-guarantee#delivery">{% render 'sos-icon', name: 'parcel' %}<span><strong>Personal delivery</strong><small>See your price by postcode</small></span></a></li>
+        <li><a href="/collections/one-piece-statues">{% render 'sos-icon', name: 'gem' %}<span><strong>Actual pieces photographed</strong><small>Pre-owned resin statues</small></span></a></li>
+        <li><a href="/pages/delivery-and-guarantee#delivery">{% render 'sos-icon', name: 'parcel' %}<span><strong>Shipping options</strong><small>International enquiries welcome</small></span></a></li>
         <li><a href="/pages/delivery-and-guarantee#guarantee">{% render 'sos-icon', name: 'shield' %}<span><strong>Handover guarantee</strong><small>Full refund if not as described</small></span></a></li>
         <li><a href="/pages/delivery-and-guarantee#collection">{% render 'sos-icon', name: 'layers' %}<span><strong>Free London collection</strong><small>Arrange a time with us</small></span></a></li>
       </ul>
 
-      <div class="sos-footer__reviews"><a class="sos-review-link" href="https://uk.trustpilot.com/review/sultanofstatues.com"><span class="sos-review-link__mark" aria-hidden="true">&#9733;</span><span>See us on <strong>Trustpilot</strong></span></a></div>
+      <div class="sos-footer__reviews"><a class="sos-review-link" href="https://uk.trustpilot.com/review/sultanofstatues.com"><span class="sos-review-link__mark" aria-hidden="true">&#9733;</span><span>See us on <strong>Trustpilot</strong></span></a>
+        {%- if s.ebay_feedback_url != blank -%}
+          <a class="sos-review-link" href="{{ s.ebay_feedback_url | escape }}">See our eBay seller feedback</a>
+        {%- endif -%}
+      </div>
       <div class="sos-footer__grid">
 
         <div class="sos-footer__brand">
@@ -103,8 +107,12 @@
         </dialog>
       {%- endunless -%}
 
+      {%- unless request.page_type == 'cart' or request.page_type == 'product' -%}
+        {% render 'sos-payment-badges' %}
+      {%- endunless -%}
       <div class="sos-footer__base">
-        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}<br>Sultan of Statues is a <a href="https://www.prosaria.co.uk" rel="noopener" target="_blank">Prosaria</a> business. Prosaria owns and acquires businesses in the UK hobby and collectables industry.{% if s.legal_note != blank %}<br>{{ s.legal_note }}{% endif %}</p>
+        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}<br>Sultan of Statues is a <a href="https://www.prosaria.co.uk" rel="noopener" target="_blank">Prosaria</a> business. Prosaria owns and acquires businesses in the UK hobby and collectables industry.{% if s.legal_note != blank %}<br>{% assign company_link = '<a href="https://find-and-update.company-information.service.gov.uk/company/17266025">Companies House 17266025</a>' %}
+          {{ s.legal_note | replace: 'company number 17266025', company_link }}{% endif %}</p>
 
         {%- if shop.policies.size > 0 or s.show_policies -%}
           <ul class="sos-footer__policies">
@@ -138,6 +146,7 @@
     { "type": "header", "content": "Links" },
     { "type": "text", "id": "nav_heading", "label": "Links heading", "default": "Browse" },
     { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Get in touch" },
+    { "type": "url", "id": "ebay_feedback_url", "label": "eBay seller feedback URL" },
     { "type": "text", "id": "contact_email", "label": "Contact email" },
     { "type": "url", "id": "whatsapp_url", "label": "WhatsApp link (https://wa.me/...)" },
     { "type": "text", "id": "contact_link_label", "label": "Contact link label", "default": "Contact us" },

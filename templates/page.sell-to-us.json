@@ -17,7 +17,7 @@
           "type": "step",
           "settings": {
             "title": "Identify the statue",
-            "text": "Include the character, studio, scale if known and your UK town or postcode."
+            "text": "Include the character, studio, scale if known and your town and country."
           }
         },
         "s2": {

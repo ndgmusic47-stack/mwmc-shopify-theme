@@ -24,28 +24,10 @@
         "b2": {
           "type": "item",
           "settings": {
-            "title": "Personal delivery, priced before you buy",
-            "text": "<p>For eligible UK postcodes, we deliver statues ourselves rather than handing them to a parcel carrier. One of us drives the piece to you, carries it in, and waits while you look it over.</p><p><strong>Estimated personal delivery: 3–5 business days.</strong> We'll contact you to agree a date and time window.</p><p>Your price is shown on the statue's page before you add it to your basket, worked out from the return road distance to your address. It doesn't change with the value of the piece.</p><p>Choose a statue from our <a href=\"/collections/one-piece-statues\">One Piece collection</a> to check your postcode. After adding a piece, continue from <a href=\"/cart\">your basket</a> to checkout.</p>",
+            "title": "Shipping and international enquiries",
+            "text": "<p>Shipping options and charges depend on the piece and destination. Check the options at checkout. For international shipping, <a href=\"/pages/contact?about=delivery\">contact us before ordering</a> with the statue, destination country and city so we can confirm availability and send a quote.</p><p>Ask us to confirm any customs charges and who pays them before you order.</p>",
             "status": "",
             "anchor": "delivery"
-          }
-        },
-        "international": {
-          "type": "item",
-          "settings": {
-            "title": "Buying from outside the UK",
-            "text": "<p>Our published delivery service covers eligible UK postcodes. International shipping is unavailable through checkout. If you are outside the UK, <a href=\"/pages/contact\">contact us before ordering</a> with the statue, destination country and postcode. We can check whether a suitable delivery service and a manual quote are possible.</p><p>If overseas shipping can be arranged, confirm who handles customs clearance and pays import taxes, duties and handling fees before paying. Shipping options depend on destination, packed size and carrier acceptance. Free London collection by arrangement is available for buyers who can collect in person.</p>",
-            "status": "",
-            "anchor": "international"
-          }
-        },
-        "b3": {
-          "type": "item",
-          "settings": {
-            "title": "Optional assembly and box storage",
-            "text": "<p><strong>In-home assembly — £49.</strong> We unbox the piece, assemble it, and put it where you want it before we leave. Add it on the statue's page and it's charged with your order.</p><p><strong>Original box storage — first month free, then £19.99 a month.</strong> Boxes are bulky and worth keeping, because a boxed statue is worth more than an unboxed one. Ticking the box on a statue's page records your interest only — nothing is charged at checkout. We confirm the start date and terms with you separately, and billing is by monthly invoice, not an automatic card subscription. Stop whenever you like and we'll bring the box back.</p>",
-            "status": "",
-            "anchor": "extras"
           }
         },
         "b4": {
@@ -61,14 +43,12 @@
       "block_order": [
         "b1",
         "b2",
-        "international",
-        "b3",
         "b4"
       ],
       "settings": {
         "eyebrow": "Delivery & Guarantee",
         "heading": "The Full Offer",
-        "lede": "Compare London collection, personal delivery and optional extras. Read our guarantee and buy-back terms.",
+        "lede": "See shipping options, free London collection, our handover guarantee and how to get a buy-back quote.",
         "support_email": "sultan@sultanofstatues.com"
       }
     }

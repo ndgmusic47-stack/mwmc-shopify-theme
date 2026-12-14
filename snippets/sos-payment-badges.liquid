@@ -1,0 +1,7 @@
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <ul class="sos-payment-badges" aria-label="Payment methods">
+    {%- for payment_type in shop.enabled_payment_types -%}
+      <li>{{ payment_type | payment_type_svg_tag }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

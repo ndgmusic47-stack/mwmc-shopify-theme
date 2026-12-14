@@ -2278,3 +2278,14 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
   .sos-social-dialog__layout { grid-template-columns: minmax(0, 1fr); }
   .sos-social-dialog__emblem { max-width: 105px; margin-inline: 0; }
 }
+
+.sos-payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.sos-payment-badges svg { display: block; }

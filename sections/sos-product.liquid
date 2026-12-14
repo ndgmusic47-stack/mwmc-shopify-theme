@@ -95,7 +95,7 @@
               if p.type contains '1/6'
                 assign parts = parts | append: '1/6 scale|'
               endif
-              assign parts = parts | append: 'Pre-owned|UK stock'
+              assign parts = parts | append: 'Pre-owned'
               assign spec = parts | split: '|' | join: ' · '
             -%}
             <p class="sos-product__spec">{{ spec }}</p>
@@ -118,10 +118,6 @@
                 <span class="sos-dot" aria-hidden="true"></span>In stock
               {%- endif -%}
             </p>
-            {%- assign confirmed_condition_handles = 'gear-5-luffy-anikingdom-jimei-palace,dracule-mihawk-lx-studio,king-monkey-d-studio,trafalgar-law-monkey-d-studio,red-roc-luffy-monkey-d-studio,sabo-jimei-palace' | split: ',' -%}
-            {%- if confirmed_condition_handles contains p.handle -%}
-              <p class="sos-product__condition">No known condition issues.</p>
-            {%- endif -%}
         </div>
 
         {%- comment -%}
@@ -215,16 +211,6 @@
                 </a>
               </div>
             {%- else -%}
-              {%- comment -%}
-                Choices before the button. Add to bag used to sit above the
-                configurator with the running total 765px below it on a phone,
-                so a shopper was asked to commit before picking collection or
-                delivery and never saw what they would actually pay. The panel
-                now comes first and the button last, directly under the total
-                it refers to.
-              {%- endcomment -%}
-              {% render 'sos-cost-panel', product: p, enquiry_page: s.enquiry_page %}
-              <p role="status" class="sos-costs__msg" data-sos-add-status></p>
               {%- form 'product', p, id: 'sos-add', class: 'sos-product__form' -%}
                 {%- unless p.has_only_default_variant -%}
                   <div class="sos-product__variants">
@@ -249,10 +235,8 @@
                   {{ s.add_label }}{% render 'sos-icon', name: 'arrow' %}
                 </button>
               {%- endform -%}
-              <div class="sos-product__mobile-buy" data-sos-mobile-buy hidden>
-                <span data-sos-mobile-total>{{ v.price | money }}</span>
-                <a class="sos-btn sos-btn--primary" href="#sos-purchase-options">Buying options</a>
-              </div>
+              {% render 'sos-payment-badges' %}
+              <p class="sos-product__note"><a href="/pages/delivery-and-guarantee#delivery">Shipping and collection</a></p>
 
               <a class="sos-textlink sos-product__ask" href="{{ s.enquiry_page | default: '/pages/contact' }}?piece={{ p.title | url_param_escape }}">
                 {{ s.ask_label }}{% render 'sos-icon', name: 'arrow' %}
@@ -345,7 +329,7 @@
               <p class="sos-spec__p">
                 <a href="/pages/delivery-and-guarantee">How delivery, collection and the guarantee work</a>
                 {% if statue_name != blank %}
-                  For addresses outside the UK, <a href="/pages/delivery-and-guarantee#international">ask about delivery before ordering</a>.
+                  For addresses outside the UK, <a href="/pages/delivery-and-guarantee#delivery">ask about international shipping</a>.
                 {% endif %}
               </p>
             </details>

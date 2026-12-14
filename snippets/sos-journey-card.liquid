@@ -8,9 +8,9 @@
     assign label = 'Episode 001'
     assign title = 'The Statue That Looked Perfect'
     assign hook = 'What should you check before buying a pre-owned resin statue?'
-    assign cover_asset = 'collectors-journey-ep001-share.jpg'
-    assign cover_width = 1200
-    assign cover_height = 630
+    assign cover_asset = 'collectors-journey-ep001-scene-1.jpg'
+    assign cover_width = 1122
+    assign cover_height = 1402
   elsif episode.template_suffix == 'collectors-journey-ep002'
     assign label = 'Episode 002'
     assign title = 'Gear 5 Luffy: Thunder and Lightning'
@@ -31,7 +31,7 @@
 <article class="sos-journey-card">
   {%- if cover != blank or cover_asset != blank -%}
     <a class="sos-journey-card__art" href="{{ episode.url | escape }}" aria-label="{{ title | escape }}">
-      {%- if cover != blank -%}
+      {%- if cover_asset == blank -%}
         {{ cover | image_url: width: 1440 | image_tag: widths: '400, 640, 960, 1440', sizes: '(max-width: 760px) 100vw, 60vw', alt: '', loading: loading }}
       {%- else -%}
         <img src="{{ cover_asset | asset_url }}" width="{{ cover_width }}" height="{{ cover_height }}" alt="" loading="{{ loading | default: 'lazy' }}" decoding="async">
