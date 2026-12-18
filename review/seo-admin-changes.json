@@ -1,0 +1,98 @@
+{
+  "status": "DRAFT awaiting explicit publishing approval. Native SEO changes affect live store data; do not apply before approval.",
+  "products": [
+    {
+      "id": "gid://shopify/Product/11803082588501",
+      "handle": "gear-5-luffy-anikingdom-jimei-palace",
+      "before": {
+        "title": "Gear 5 Luffy — Anikingdom x Jimei Palace | Sultan of Statues",
+        "description": "Gear 5 Luffy collectible resin statue by Anikingdom x Jimei Palace. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "Gear 5 Luffy Resin Statue | Anikingdom × Jimei Palace",
+        "description": "Explore the pre-owned One Piece Gear 5 Luffy resin statue by Anikingdom × Jimei Palace. In UK stock, with product photos, condition and delivery details."
+      }
+    },
+    {
+      "id": "gid://shopify/Product/11803082817877",
+      "handle": "dracule-mihawk-lx-studio",
+      "before": {
+        "title": "Dracule Mihawk — LX Studio | Sultan of Statues",
+        "description": "Dracule Mihawk collectible resin statue by LX Studio. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "Dracule Mihawk Resin Statue | LX Studio",
+        "description": "Discover the pre-owned One Piece Dracule Mihawk resin statue by LX Studio. In UK stock, with product photos, condition details and shipping information."
+      }
+    },
+    {
+      "id": "gid://shopify/Product/11803082948949",
+      "handle": "king-monkey-d-studio",
+      "before": {
+        "title": "King — Monkey D Studio | Sultan of Statues",
+        "description": "King collectible resin statue by Monkey D Studio. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "One Piece King Resin Statue | Monkey D Studio",
+        "description": "Explore the pre-owned One Piece King resin statue by Monkey D Studio. In UK stock, with product photos, condition details and delivery information."
+      }
+    },
+    {
+      "id": "gid://shopify/Product/11803083080021",
+      "handle": "trafalgar-law-monkey-d-studio",
+      "before": {
+        "title": "Trafalgar Law — Monkey D Studio | Sultan of Statues",
+        "description": "Trafalgar Law collectible resin statue by Monkey D Studio, 1/6 scale. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "Trafalgar Law Resin Statue 1/6 | Monkey D Studio",
+        "description": "View the pre-owned One Piece Trafalgar Law 1/6 resin statue by Monkey D Studio. In UK stock, with product photos, condition details and delivery information."
+      }
+    },
+    {
+      "id": "gid://shopify/Product/11803083211093",
+      "handle": "red-roc-luffy-monkey-d-studio",
+      "before": {
+        "title": "Red Roc Luffy — Monkey D Studio | Sultan of Statues",
+        "description": "Red Roc Luffy collectible resin statue by Monkey D Studio, 1/6 scale. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "Red Roc Luffy Resin Statue 1/6 | Monkey D Studio",
+        "description": "View the pre-owned One Piece Red Roc Luffy 1/6 resin statue by Monkey D Studio. In UK stock, with product photos, condition details and delivery information."
+      }
+    },
+    {
+      "id": "gid://shopify/Product/11803083342165",
+      "handle": "sabo-jimei-palace",
+      "before": {
+        "title": "Sabo — Jimei Palace | Sultan of Statues",
+        "description": "Sabo collectible resin statue by Jimei Palace, 1/6 scale. One only, in stock in the UK."
+      },
+      "after": {
+        "title": "Sabo Resin Statue 1/6 | Jimei Palace",
+        "description": "Discover the pre-owned One Piece Sabo 1/6 resin statue by Jimei Palace. In UK stock, with product photos, condition details and delivery information."
+      }
+    }
+  ],
+  "collection": {
+    "id": "gid://shopify/Collection/689513169237",
+    "before": {
+      "id": "gid://shopify/Collection/689513169237",
+      "handle": "one-piece-statues",
+      "title": "One Piece Statues",
+      "descriptionHtml": "",
+      "seo": {
+        "title": null,
+        "description": null
+      }
+    },
+    "after": {
+      "title": "One Piece Resin Statues",
+      "descriptionHtml": "<p>Shop pre-owned One Piece resin statues from UK stock, including anime resin statues by Jimei Palace, Monkey D Studio and LX Studio. Explore each piece’s photographs, condition and delivery information.</p>",
+      "seo": {
+        "title": "One Piece Resin Statues | Sultan of Statues",
+        "description": "Shop pre-owned One Piece resin statues from UK stock, with pieces by Jimei Palace, Monkey D Studio and LX Studio. View photographs and condition details."
+      }
+    }
+  }
+}

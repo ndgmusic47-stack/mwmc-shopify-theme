@@ -33,47 +33,24 @@
     assign og_title = settings.sos_home_title
   endif
 
-  comment
-    Sultan of Statues: buyers search "one piece statues", "gear 5 luffy
-    statue", "one piece resin statues" — the words "statue" and "resin"
-    carry the buying intent and were missing from every product title.
-    Built here rather than typed into six admin SEO fields so the rule
-    holds for anything added later.
-
-    The studio ALWAYS stays in. An earlier version dropped it to hold the
-    title under 60 characters and that was the wrong trade: "jimei palace"
-    is precisely what a collector types, and there is no 60-character
-    ranking rule — Google truncates on pixel width per device. Losing the
-    studio to save eight characters cost the best term on the page.
-
-    Scale is appended only where the product type records it, so nothing
-    is claimed about pieces that have not been measured. The shop name is
-    not appended below, because Google prints the site name beside the URL
-    anyway.
-  endcomment
   assign sos_own_title = false
   assign sos_own_description = false
   assign sos_share_asset = ''
   if request.page_type == 'product' and product != blank
-    capture sos_statue_name
-      render 'sos-statue-name', handle: product.handle
-    endcapture
-    assign sos_statue_name = sos_statue_name | strip
-    if sos_statue_name != blank
-      assign og_title = sos_statue_name | append: ' | Sultan of Statues'
-      assign sos_own_title = true
+    assign og_title = page_title | default: product.title
+    assign sos_own_title = true
+    assign sos_d = page_description
+    if sos_d == blank
       capture sos_d
-        echo 'Pre-owned One Piece collectible: '
-        echo sos_statue_name
-        echo '. '
-        if product.available
-          echo 'In stock. See shipping options or arrange free London collection.'
-        else
-          echo 'This piece has sold. See the collection for other statues.'
+        echo product.title
+        if product.vendor != blank
+          echo ' by '
+          echo product.vendor
         endif
+        echo '. View product photographs, condition and delivery information at Sultan of Statues.'
       endcapture
-      assign sos_own_description = true
     endif
+    assign sos_own_description = true
   endif
 
   comment
@@ -126,10 +103,12 @@
     assign sos_share_asset = 'collectors-journey-ep002-v2-scene-1.png'
   endif
 
-  if request.page_type == 'collection' and collection.handle == 'one-piece-statues'
-    assign og_title = 'One Piece Resin Statues | Sultan of Statues'
-    assign sos_own_title = true
-    assign sos_d = 'Pre-owned anime resin statues from One Piece, including pieces by Jimei Palace, Monkey D Studio and LX Studio. See photos and condition for each piece.'
+  if request.page_type == 'collection'
+    assign og_title = page_title | default: collection.title
+    assign sos_d = page_description | default: collection.description | strip_html | strip | truncate: 160
+    if sos_d == blank
+      assign sos_d = collection.title | append: '. Explore pre-owned resin statues, product photographs, condition and delivery information at Sultan of Statues.'
+    endif
     assign sos_own_description = true
   endif
 
@@ -185,7 +164,7 @@
 {%- if page_image -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="https:{{ page_image | image_url }}"
   >
   <meta
     property="og:image:secure_url"
@@ -273,7 +252,7 @@
 >
 
 <title>
-  {{ og_title }}
+  {{ og_title | escape }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- unless sos_own_title or og_title contains sos_brand %} &ndash; {{ sos_brand }}{% endunless -%}
@@ -310,6 +289,13 @@
     "name": "Sultan of Statues",
     "url": "https://www.sultanofstatues.com",
     "description": "UK dealer in pre-owned collectible resin and polystone statues.",
+    "sameAs": [
+      "https://www.youtube.com/@SultanOfStatues",
+      "https://www.instagram.com/sultanofstatues/",
+      "https://www.tiktok.com/@sultanofstatues",
+      "https://uk.pinterest.com/sultan_of_statues/",
+      "https://www.facebook.com/profile.php?id=61595835342958"
+    ],
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}

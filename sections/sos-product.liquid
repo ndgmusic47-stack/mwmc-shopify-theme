@@ -337,6 +337,9 @@
             {%- if s.note != blank -%}
               <p class="sos-product__note">{{ s.note }}</p>
             {%- endif -%}
+            {%- if s.reading_link != blank -%}
+              <p class="sos-spec__p"><a href="{{ s.reading_link }}">{{ s.reading_label | escape }}</a></p>
+            {%- endif -%}
 
           </div>
         </div>
@@ -413,6 +416,8 @@
   "class": "sos-product-section",
   "settings": [
     { "type": "text", "id": "back_label", "label": "Breadcrumb label", "default": "The Collection" },
+    { "type": "url", "id": "reading_link", "label": "Collector reading link" },
+    { "type": "text", "id": "reading_label", "label": "Collector reading label", "default": "Explore The Collector’s Journey" },
     { "type": "text", "id": "add_label", "label": "Add button", "default": "Add to bag" },
     { "type": "text", "id": "ask_label", "label": "Enquiry link", "default": "Ask a question about this piece" },
     { "type": "url", "id": "enquiry_page", "label": "Enquiry page" },

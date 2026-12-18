@@ -119,6 +119,7 @@
               "More One Piece statues".
             {%- endcomment -%}
             {%- if viewing_handle != blank and product.handle == viewing_handle -%}{%- continue -%}{%- endif -%}
+            {%- if viewing_handle != blank and product.available == false -%}{%- continue -%}{%- endif -%}
             {% render 'sos-product-card', product: product %}
             {%- assign displayed = displayed | plus: 1 -%}
             {%- if displayed >= limit -%}{%- break -%}{%- endif -%}
