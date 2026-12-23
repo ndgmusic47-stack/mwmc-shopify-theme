@@ -159,6 +159,9 @@
 
     </div>
   </article>
+  {%- if request.page_type == 'article' -%}
+    {% render 'sos-search-links', scope: 'article', article: article %}
+  {%- endif -%}
 </div>
 
 {%- comment -%}
