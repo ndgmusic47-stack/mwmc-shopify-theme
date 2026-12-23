@@ -1166,6 +1166,8 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
 .sos-footer__policies a { color: inherit; text-decoration: none; }
 .sos-footer__copy a:hover,
 .sos-footer__policies a:hover { color: var(--sos-ivory); text-decoration: underline; }
+.sos-footer__parent { display: inline-block; margin-top: 0.3rem; }
+.sos-footer__legal { display: block; margin-top: 0.45rem; font-size: 0.66rem; line-height: 1.55; opacity: 0.75; }
 
 @media (max-width: 900px) {
   .sos-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1489,7 +1491,10 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
 }
 .sos-cart__row { display: flex; gap: 1.5rem; align-items: baseline; font-family: var(--sos-display); font-size: 1.35rem; color: var(--sos-ink); }
 .sos-cart__note { margin: 0.6rem 0 0; font-family: var(--sos-sans); font-size: 0.75rem; color: var(--sos-ink-faint); }
-.sos-cart__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.sos-cart__actions { display: grid; gap: 0.75rem; justify-items: start; }
+.sos-cart__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.sos-cart__buttons .sos-btn { flex: none; min-height: 44px; }
+.sos-cart__actions .sos-payment-badges { justify-content: flex-start; margin: 0; }
 .sos-cart__checkout { min-width: 13rem; justify-content: center; }
 .sos-cart__back { margin-top: clamp(1.5rem, 3vw, 2.25rem); display: inline-flex; }
 .sos-cart__emptyactions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -1508,7 +1513,8 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
   .sos-cart__qty { grid-column: 2; }
   .sos-cart__line-total { grid-column: 2; }
   .sos-cart__foot { flex-direction: column; align-items: stretch; }
-  .sos-cart__actions .sos-btn { width: 100%; justify-content: center; }
+  .sos-cart__buttons { width: 100%; }
+  .sos-cart__buttons .sos-btn { width: 100%; justify-content: center; }
   .sos-search__form .sos-btn { width: 100%; justify-content: center; }
   .sos-cart__emptyactions .sos-btn { width: 100%; justify-content: center; }
 }
@@ -1781,7 +1787,7 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
 .sos-spec__body { font-size: 0.98rem; }
 
 /* Guarantee beside the checkout button. */
-.sos-cart__guarantee { flex-basis: 100%; max-width: 32rem; margin-top: 0.25rem; }
+.sos-cart__guarantee { width: 100%; max-width: 32rem; margin-top: 0.25rem; }
 .sos-cart__next { margin: 0.35rem 0 0; font-size: 0.88rem; color: #3f7d4e; font-weight: 500; }
 @media (max-width: 760px) { .sos-cart__guarantee { max-width: none; } }
 
