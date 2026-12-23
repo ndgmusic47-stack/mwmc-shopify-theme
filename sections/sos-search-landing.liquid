@@ -1,0 +1,56 @@
+{{ 'sos-palace.css' | asset_url | stylesheet_tag }}
+
+<div class="sos">
+  <section class="sos-collection" aria-labelledby="search-landing-title">
+    <div class="sos-wrap" style="max-width: 900px">
+      <p class="sos-eyebrow">One Piece resin statues</p>
+      <h1 class="sos-display" id="search-landing-title">{{ page.title | escape }}</h1>
+      <div class="sos-prose__body">{{ page.content }}</div>
+      {%- liquid
+        assign handles = ''
+        case page.handle
+          when 'jimei-palace-statues'
+            assign handles = 'gear-5-luffy-anikingdom-jimei-palace,sabo-jimei-palace'
+          when 'monkey-d-studio-statues'
+            assign handles = 'red-roc-luffy-monkey-d-studio,trafalgar-law-monkey-d-studio,king-monkey-d-studio'
+          when 'lx-studio-statues', 'dracule-mihawk-statues'
+            assign handles = 'dracule-mihawk-lx-studio'
+          when 'luffy-statues'
+            assign handles = 'gear-5-luffy-anikingdom-jimei-palace,red-roc-luffy-monkey-d-studio'
+          when 'trafalgar-law-statues'
+            assign handles = 'trafalgar-law-monkey-d-studio'
+          when 'sabo-statues'
+            assign handles = 'sabo-jimei-palace'
+          when 'king-statues'
+            assign handles = 'king-monkey-d-studio'
+        endcase
+        assign product_handles = handles | split: ','
+      -%}
+      {%- if handles != blank -%}
+        <div class="sos-grid" aria-label="Matching statues">
+          {%- for product_handle in product_handles -%}
+            {%- assign matching_product = all_products[product_handle] -%}
+            {%- if matching_product != blank -%}
+              {% render 'sos-product-card', product: matching_product %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.title | json }},
+    "url": {{ canonical_url | json }},
+    "description": {{ page.content | strip_html | strip | truncate: 250 | json }}
+  }
+</script>
+
+{% schema %}
+{"name":"Collector search landing","settings":[]}
+{% endschema %}
+
