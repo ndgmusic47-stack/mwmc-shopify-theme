@@ -1491,7 +1491,9 @@ footer p, footer h3 { max-width: 46ch; overflow-wrap: break-word; }
 }
 .sos-cart__row { display: flex; gap: 1.5rem; align-items: baseline; font-family: var(--sos-display); font-size: 1.35rem; color: var(--sos-ink); }
 .sos-cart__note { margin: 0.6rem 0 0; font-family: var(--sos-sans); font-size: 0.75rem; color: var(--sos-ink-faint); }
+.sos-cart__foot { align-items: flex-start; }
 .sos-cart__actions { display: grid; gap: 0.75rem; justify-items: start; }
+.sos .sos-cart__buttons .sos-btn--ghost { background: transparent; color: var(--sos-ink); border-color: rgba(176, 140, 74, 0.55); }
 .sos-cart__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .sos-cart__buttons .sos-btn { flex: none; min-height: 44px; }
 .sos-cart__actions .sos-payment-badges { justify-content: flex-start; margin: 0; }
