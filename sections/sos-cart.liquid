@@ -105,10 +105,12 @@
             </div>
 
             <div class="sos-cart__actions">
-              <button type="submit" name="update" class="sos-btn sos-btn--ghost">{{ s.update_label }}</button>
-              <button type="submit" name="checkout" class="sos-btn sos-btn--primary sos-cart__checkout">
-                {{ s.checkout_label }}{% render 'sos-icon', name: 'arrow' %}
-              </button>
+              <div class="sos-cart__buttons">
+                <button type="submit" name="update" class="sos-btn sos-btn--ghost">{{ s.update_label }}</button>
+                <button type="submit" name="checkout" class="sos-btn sos-btn--primary sos-cart__checkout">
+                  {{ s.checkout_label }}{% render 'sos-icon', name: 'arrow' %}
+                </button>
+              </div>
 
               {%- comment -%}
                 The guarantee's strongest moment is here, next to the button
