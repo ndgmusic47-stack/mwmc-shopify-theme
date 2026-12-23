@@ -340,6 +340,7 @@
             {%- if s.reading_link != blank -%}
               <p class="sos-spec__p"><a href="{{ s.reading_link }}">{{ s.reading_label | escape }}</a></p>
             {%- endif -%}
+            {% render 'sos-search-links', scope: 'product', product: p %}
 
           </div>
         </div>
