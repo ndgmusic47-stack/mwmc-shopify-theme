@@ -1,0 +1,36 @@
+{%- comment -%}Related routes for existing product, collection, article and delivery pages.{%- endcomment -%}
+{%- capture sos_related -%}
+  {%- case scope -%}
+    {%- when 'product' -%}
+      {%- case product.handle -%}
+        {%- when 'gear-5-luffy-anikingdom-jimei-palace' -%}<a href="/pages/luffy-statues">Luffy statues</a><a href="/pages/jimei-palace-statues">Jimei Palace statues</a>
+        {%- when 'red-roc-luffy-monkey-d-studio' -%}<a href="/pages/luffy-statues">Luffy statues</a><a href="/pages/monkey-d-studio-statues">Monkey D Studio statues</a>
+        {%- when 'trafalgar-law-monkey-d-studio' -%}<a href="/pages/trafalgar-law-statues">Trafalgar Law statues</a><a href="/pages/monkey-d-studio-statues">Monkey D Studio statues</a>
+        {%- when 'king-monkey-d-studio' -%}<a href="/pages/king-statues">King statues</a><a href="/pages/monkey-d-studio-statues">Monkey D Studio statues</a>
+        {%- when 'sabo-jimei-palace' -%}<a href="/pages/sabo-statues">Sabo statues</a><a href="/pages/jimei-palace-statues">Jimei Palace statues</a>
+        {%- when 'dracule-mihawk-lx-studio' -%}<a href="/pages/dracule-mihawk-statues">Dracule Mihawk statues</a><a href="/pages/lx-studio-statues">LX Studio statues</a>
+      {%- endcase -%}
+      <a href="/collections/one-piece-statues">All One Piece statues</a>
+    {%- when 'collection' -%}
+      <a href="/pages/jimei-palace-statues">Jimei Palace statues</a><a href="/pages/monkey-d-studio-statues">Monkey D Studio statues</a><a href="/pages/lx-studio-statues">LX Studio statues</a><a href="/pages/luffy-statues">Luffy statues</a><a href="/pages/trafalgar-law-statues">Trafalgar Law statues</a><a href="/pages/sabo-statues">Sabo statues</a><a href="/pages/king-statues">King statues</a><a href="/pages/dracule-mihawk-statues">Dracule Mihawk statues</a>
+    {%- when 'article' -%}
+      {%- if article.handle == 'gear-5-luffy-thunder-and-lightning' -%}<a href="/pages/luffy-statues">Luffy statues</a><a href="/pages/jimei-palace-statues">Jimei Palace statues</a><a href="/products/gear-5-luffy-anikingdom-jimei-palace">Gear 5 Luffy statue</a>{%- endif -%}
+      <a href="/collections/one-piece-statues">All One Piece statues</a>
+    {%- when 'delivery' -%}
+      <a href="/collections/one-piece-statues">All One Piece statues</a><a href="/products/gear-5-luffy-anikingdom-jimei-palace">Gear 5 Luffy</a><a href="/products/red-roc-luffy-monkey-d-studio">Red Roc Luffy</a><a href="/products/trafalgar-law-monkey-d-studio">Trafalgar Law</a><a href="/products/king-monkey-d-studio">King</a><a href="/products/sabo-jimei-palace">Sabo</a><a href="/products/dracule-mihawk-lx-studio">Dracule Mihawk</a>
+  {%- endcase -%}
+{%- endcapture -%}
+{%- if sos_related != blank -%}
+  <style>
+    .sos-search-links{max-width:1100px;margin:2rem auto;padding:1.25rem 0;border-top:1px solid var(--sos-border,#d8cbb8)}
+    .sos-search-links__heading{font-family:var(--sos-display,serif);font-size:1.3rem;margin:0 0 .8rem}
+    .sos-search-links__items{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem}
+    .sos-search-links__items a{color:var(--sos-terracotta,#b4481c);text-decoration:underline;text-underline-offset:.2em}
+    .sos-search-links__items a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  </style>
+  <nav class="sos-search-links" aria-label="Related statue pages">
+    <h2 class="sos-search-links__heading">Explore related statues</h2>
+    <div class="sos-search-links__items">{{ sos_related }}</div>
+  </nav>
+{%- endif -%}
+
