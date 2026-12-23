@@ -111,8 +111,8 @@
         {% render 'sos-payment-badges' %}
       {%- endunless -%}
       <div class="sos-footer__base">
-        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}<br>Sultan of Statues is a <a href="https://www.prosaria.co.uk" rel="noopener" target="_blank">Prosaria</a> business. Prosaria owns and acquires businesses in the UK hobby and collectables industry.{% if s.legal_note != blank %}<br>{% assign company_link = '<a href="https://find-and-update.company-information.service.gov.uk/company/17266025">Companies House 17266025</a>' %}
-          {{ s.legal_note | replace: 'company number 17266025', company_link }}{% endif %}</p>
+        <p class="sos-footer__copy">&copy; {{ year }} {{ biz }}<br><span class="sos-footer__parent">Sultan of Statues is a <a href="https://www.prosaria.co.uk" rel="noopener" target="_blank">Prosaria</a> business. Prosaria owns and acquires businesses in the UK hobby and collectables industry.</span>{% if s.legal_note != blank %}<span class="sos-footer__legal">{% assign company_link = '<a href="https://find-and-update.company-information.service.gov.uk/company/17266025">Companies House 17266025</a>' %}
+          {{ s.legal_note | replace: 'company number 17266025', company_link }}</span>{% endif %}</p>
 
         {%- if shop.policies.size > 0 or s.show_policies -%}
           <ul class="sos-footer__policies">
