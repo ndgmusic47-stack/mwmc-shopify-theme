@@ -1,15 +1,9 @@
-{%- comment -%}Square, full-frame brand artwork. Keep asset names stable for search crawlers.{%- endcomment -%}
+{%- comment -%}Square, full-frame brand artwork with no light edge at favicon size.{%- endcomment -%}
 {%- if settings.favicon != blank -%}
   <link rel="icon" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
   <link rel="icon" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
 {%- else -%}
-  <link rel="icon" sizes="16x16 32x32 48x48" href="{{ 'sos-favicon.ico' | asset_url }}">
-  <link rel="icon" sizes="16x16" href="{{ 'sos-favicon-16.png' | asset_url }}">
-  <link rel="icon" sizes="32x32" href="{{ 'sos-favicon-32.png' | asset_url }}">
-  <link rel="icon" sizes="48x48" href="{{ 'sos-favicon-48.png' | asset_url }}">
-  <link rel="icon" sizes="96x96" href="{{ 'sos-favicon-96.png' | asset_url }}">
-  <link rel="icon" sizes="192x192" href="{{ 'sos-favicon.png' | asset_url }}">
-  <link rel="icon" sizes="512x512" href="{{ 'sos-favicon-512.png' | asset_url }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'sos-favicon-180.png' | asset_url }}">
+  <link rel="icon" type="image/png" href="{{ 'sos-search-favicon-2026.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'sos-search-favicon-2026.png' | asset_url }}">
 {%- endif -%}

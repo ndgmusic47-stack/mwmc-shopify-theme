@@ -202,7 +202,7 @@
     so a share of them rendered as a blank card. The approved catalogue hero stands in —
     it is already a derivative in the theme, so this costs no extra weight.
   {%- endcomment -%}
-  {%- assign sos_share = 'sos-hero-statue-studio-1200.webp' | asset_url -%}
+  {%- assign sos_share = 'sos-hero-statue-studio-1200.webp' | asset_url | prepend: 'https:' -%}
   <meta
     property="og:image"
     content="{{ sos_share }}"
@@ -219,6 +219,16 @@
     property="og:image:height"
     content="800"
   >
+  {%- if request.page_type == 'index' -%}
+    <meta
+      property="og:image:alt"
+      content="One Piece resin statues photographed for Sultan of Statues"
+    >
+    <meta
+      name="twitter:image"
+      content="{{ sos_share }}"
+    >
+  {%- endif -%}
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
@@ -298,6 +308,8 @@
     ],
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% else %}
+      "logo": {{ 'sos-search-favicon-2026.png' | asset_url | prepend: 'https:' | json }},
     {% endif %}
     "parentOrganization": {
       "@type": "Organization",
@@ -317,12 +329,28 @@
   was retired, and claiming a feature we do not implement is noise.
 {%- endcomment -%}
 {%- if request.page_type == 'index' -%}
+  {%- assign sos_home_image = 'sos-hero-statue-studio-1200.webp' | asset_url | prepend: 'https:' -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": {{ sos_site_name | json }},
       "url": {{ request.origin | append: routes.root_url | json }}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": {{ og_title | json }},
+      "url": {{ request.origin | append: routes.root_url | json }},
+      "description": {{ og_description | json }},
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": {{ sos_home_image | json }},
+        "width": 1200,
+        "height": 800
+      }
     }
   </script>
 {%- endif -%}
